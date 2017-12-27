@@ -1,0 +1,14 @@
+1. Prepare the instances and databases.
+   - 1x gateway instance (e.g., t2.xlarge on AWS)
+   - 1x agent instances (e.g., t2.medium / p2.xlarge on AWS -- for minimal testing)
+   - 1x PostgreSQL instance (e.g., AWS RDS)
+   - 1x Redis instance (e.g., AWS ElasticCache)
+   - 1x etcd cluster
+     - It is up to you whether to setup a HA-enabled multi-instance cluster or a single-instance cluster with storage backups.
+     - Check out [[this page|Install etcd]] for details.
+   - All should be in the same virtual private network.
+1. [[Install Manager]]
+   - After done, create an image of this instance as a backup.
+1. [[Install Agent]]
+   - After done, create an image of this instance for ease of manual/autoamtic scaling.
+1. [[Configure Autoscaling]]
