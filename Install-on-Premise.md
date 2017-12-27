@@ -6,6 +6,7 @@
    - 1x etcd cluster
      - It is up to you whether to setup a HA-enabled multi-server cluster or a single-server cluster with backups.
      - Check out [[this page|Install etcd]] for details.
+   - 1x network-accessible storage server (NAS) with NFS/SMB mounts
    - All should be in the same private network (LAN).
    - Depending on the cluster size, different service daemons may run on the same physical server.
 1. [[Install Manager]]
