@@ -6,6 +6,7 @@
    - 1x etcd cluster
      - It is up to you whether to setup a HA-enabled multi-instance cluster or a single-instance cluster with storage backups.
      - Check out [[this page|Install etcd]] for details.
+   - 1x cloud file system (e.g., AWS EFS, Azure FileShare)
    - All should be in the same virtual private network.
 1. [[Install Manager]]
    - After done, create an image of this instance as a backup.
