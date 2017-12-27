@@ -120,7 +120,7 @@ $ python -m ai.backend.manager.cli etcd update-aliases \
 #### Set the default storage mount for virtual folders
 
 ```console
-$ ETCDCTL_API=3 etcdctl put ...
+$ ETCDCTL_API=3 etcdctl put /sorna/local/volumes/_vfroot mystorage
 ```
 
 ### Configure supervisord
@@ -140,7 +140,6 @@ command = /home/devops/run-manager.sh
 ```console
 $ sudo vi /home/devops/run-manager.sh
 ```
-
 
 ```shell
 #!/bin/bash
