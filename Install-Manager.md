@@ -81,9 +81,8 @@ $ pip install -U pip setuptools
 $ pip install -U -r requirements.txt
 ```
 
-```
-
 ### Configure NGINX
+
 ```console
 $ sudo cp /etc/nginx/sites-enabled/default ../nginx.site-enabled.default
 $ sudo rm /etc/nginx/sites-enabled/default
@@ -92,6 +91,7 @@ $ sudo systemctl restart nginx
 ```
 
 ### Install Datadog agent (optional)
+
 ```console
 $ DD_API_KEY=DDAPIKEY bash -c "$(curl -L https://raw.githubusercontent.com/DataDog/dd-agent/master/packaging/datadog-agent/source/install_agent.sh)"
 ```
