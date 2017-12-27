@@ -51,7 +51,7 @@ We highly recommend [pyenv](https://github.com/pyenv/pyenv) for installing multi
 NOTE: Change `~/.bash_profile` accroding to your shell configuration.
 
 ```console
-$ git clone https://github.com/yyuu/pyenv.git ~/.pyenv
+$ git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 $ echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bash_profile
 $ echo 'export PATH="PYENV_ROOT/bin:PATH"' >> ~/.bash_profile
 $ echo 'eval "$(pyenv init -)"' >> ~/.bash_profile
@@ -62,7 +62,7 @@ $ exec $SHELL -l
 ### Install pyenv's virtualenv Plugin
 
 ```console
-$ git clone https://github.com/yyuu/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
+$ git clone https://github.com/pyenv/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
 $ echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bash_profile
 $ exec $SHELL -l
 ```
