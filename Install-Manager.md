@@ -1,4 +1,7 @@
 ## Install system packages
+
+We assume that your system is configured with a sudoable admin user named `devops`.
+
 ### Ubuntu
 
 Ensure your system is up-to-date:
@@ -120,7 +123,7 @@ $ python -m ai.backend.manager.cli etcd update-aliases \
 #### Set the default storage mount for virtual folders
 
 ```console
-$ ETCDCTL_API=3 etcdctl put /sorna/local/volumes/_vfroot mystorage
+$ ETCDCTL_API=3 etcdctl put /sorna/NS/volumes/_vfroot mystorage
 ```
 
 ### Configure supervisord
@@ -257,6 +260,7 @@ server {
     }
 }
 ```
+
 ## Finally, Run!
 ```console
 $ sudo supervisorctl start backendai-manager
