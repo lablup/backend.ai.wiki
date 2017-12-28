@@ -68,6 +68,7 @@ $ exec $SHELL -l
 ```
 
 ### Install Python via pyenv
+Install Python3 latest version. 
 
 ```console
 $ pyenv install 3.6.4
@@ -84,7 +85,45 @@ $ pip install -U pip setuptools
 $ pip install -U -r requirements.txt
 ```
 
-## Configure NGINX
+## Configure NGINX (ssl support) 
+
+```console
+$ sudo vi /etc/nginx/sites-available/gateway
+```
+
+```config
+map http_connection connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+server {
+    server_name ENDPOINT;
+    charset utf-8;
+    client_max_body_size 32M;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubdomains";
+    location / {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_pass_request_headers on;
+        proxy_set_header Host "ENDPOINT";
+        proxy_redirect off;
+        proxy_buffering off;
+        proxy_read_timeout 600s;
+    }
+    location ~ ^/v\d+/stream/ {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_pass_request_headers on;
+        proxy_set_header Host "ENDPOINT";
+        proxy_redirect off;
+        proxy_buffering off;
+        proxy_read_timeout 60s;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+    }
+}
+```
+
+## Configure NGINX (optional ssl support) 
 
 ```console
 $ sudo vi /etc/nginx/sites-available/gateway
@@ -129,13 +168,6 @@ server {
 }
 ```
 
-```console
-$ sudo cp /etc/nginx/sites-enabled/default ../nginx.site-enabled.default
-$ sudo rm /etc/nginx/sites-enabled/default
-$ ln -s ../sites-available/gateway /etc/nginx/sites-enabled/gateway
-$ ln -s ../sites-available/gateway /etc/nginx/sites-enabled/gateway
-$ sudo systemctl restart nginx
-```
 
 ### Install Datadog agent (optional)
 
@@ -260,7 +292,14 @@ $ python -m ai.backend.manager.cli \
   fixture populate example_keypair
 ```
 
+## restart nginx
 
+```console
+$ sudo cp /etc/nginx/sites-enabled/default ../nginx.site-enabled.default
+$ sudo rm /etc/nginx/sites-enabled/default
+$ ln -s ../sites-available/gateway /etc/nginx/sites-enabled/gateway
+$ sudo systemctl restart nginx
+```
 
 ## Finally, Run!
 ```console
