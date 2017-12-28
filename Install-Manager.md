@@ -73,7 +73,7 @@ $ exec $SHELL -l
 $ pyenv install 3.6.3
 ```
 
-## Install Baceknd.AI Manager from Source
+## Install Backend.AI Manager from Source
 
 ```console
 $ pyenv virtualenv 3.6.3 v3.6.3
