@@ -84,11 +84,55 @@ $ pip install -U pip setuptools
 $ pip install -U -r requirements.txt
 ```
 
-### Configure NGINX
+## Configure NGINX
+
+```console
+$ sudo vi /etc/nginx/sites-available/gateway
+```
+
+```config
+ssl_session_cache shared:SSL:10m;
+ssl_session_timeout 10m;
+ssl_ciphers EECDH+CHACHA20:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;
+
+map http_connection connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+server {
+    listen 443 ssl;
+    server_name ENDPOINT;
+    charset utf-8;
+    client_max_body_size 32M;
+    ssl_certificate SSLCERT;
+    ssl_certificate_key SSLPRIVKEY;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubdomains";
+    location / {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_pass_request_headers on;
+        proxy_set_header Host "ENDPOINT";
+        proxy_redirect off;
+        proxy_buffering off;
+        proxy_read_timeout 600s;
+    }
+    location ~ ^/v\d+/stream/ {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_pass_request_headers on;
+        proxy_set_header Host "ENDPOINT";
+        proxy_redirect off;
+        proxy_buffering off;
+        proxy_read_timeout 60s;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+    }
+}
+```
 
 ```console
 $ sudo cp /etc/nginx/sites-enabled/default ../nginx.site-enabled.default
 $ sudo rm /etc/nginx/sites-enabled/default
+$ ln -s ../sites-available/gateway /etc/nginx/sites-enabled/gateway
 $ ln -s ../sites-available/gateway /etc/nginx/sites-enabled/gateway
 $ sudo systemctl restart nginx
 ```
@@ -216,50 +260,7 @@ $ python -m ai.backend.manager.cli \
   fixture populate example_keypair
 ```
 
-## Configure NGINX
 
-```console
-$ sudo vi /etc/nginx/sites-available/gateway
-```
-
-```config
-ssl_session_cache shared:SSL:10m;
-ssl_session_timeout 10m;
-ssl_ciphers EECDH+CHACHA20:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;
-
-map http_connection connection_upgrade {
-    default upgrade;
-    ''      close;
-}
-server {
-    listen 443 ssl;
-    server_name ENDPOINT;
-    charset utf-8;
-    client_max_body_size 32M;
-    ssl_certificate SSLCERT;
-    ssl_certificate_key SSLPRIVKEY;
-    add_header Strict-Transport-Security "max-age=31536000; includeSubdomains";
-    location / {
-        proxy_pass http://127.0.0.1:8081;
-        proxy_pass_request_headers on;
-        proxy_set_header Host "ENDPOINT";
-        proxy_redirect off;
-        proxy_buffering off;
-        proxy_read_timeout 600s;
-    }
-    location ~ ^/v\d+/stream/ {
-        proxy_pass http://127.0.0.1:8081;
-        proxy_pass_request_headers on;
-        proxy_set_header Host "ENDPOINT";
-        proxy_redirect off;
-        proxy_buffering off;
-        proxy_read_timeout 60s;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection $connection_upgrade;
-    }
-}
-```
 
 ## Finally, Run!
 ```console
