@@ -70,16 +70,16 @@ $ exec $SHELL -l
 ### Install Python via pyenv
 
 ```console
-$ pyenv install 3.6.3
+$ pyenv install 3.6.4
 ```
 
 ## Install Backend.AI Manager from Source
 
 ```console
-$ pyenv virtualenv 3.6.3 v3.6.3
+$ pyenv virtualenv 3.6.4 v3.6.4
 $ git clone --branch=master "https://github.com/lablup/backend.ai-manager" "backend.ai-manager"
 $ cd backend.ai-manager
-$ pyenv local v3.6.3
+$ pyenv local v3.6.4
 $ pip install -U pip setuptools
 $ pip install -U -r requirements.txt
 ```
