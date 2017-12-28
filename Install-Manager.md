@@ -85,7 +85,7 @@ $ pip install -U pip setuptools
 $ pip install -U -r requirements.txt
 ```
 
-## Configure NGINX (ssl support) 
+## Configure NGINX 
 
 ```console
 $ sudo vi /etc/nginx/sites-available/gateway
@@ -123,11 +123,7 @@ server {
 }
 ```
 
-## Configure NGINX (optional ssl support) 
-
-```console
-$ sudo vi /etc/nginx/sites-available/gateway
-```
+### (optional) Configure NGINX to support ssl 
 
 ```config
 ssl_session_cache shared:SSL:10m;
