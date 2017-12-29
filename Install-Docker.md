@@ -5,7 +5,7 @@ For platform-specific instructions, please consult [the official documentation](
 You need to install docker-compose separately.  
 Check out [the official documentation](https://docs.docker.com/compose/install/).
 
-## Remove necessity of sudo when executing docker commands
+## Run docker commands without sudo (required)
 
 By default, you need sudo to execute docker commands.  
 To do so without sudo, add yourself to the system `docker` group.
