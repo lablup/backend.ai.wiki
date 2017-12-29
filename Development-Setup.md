@@ -19,7 +19,7 @@ to prevent conflicts with other application development environments.
 Use [pyenv](https://github.com/pyenv/pyenv) or your favorite method to install Python 3.6 or later. 
 Check out [[Install Python via pyenv]] for instructions on using pyenv.
 
-Create three virtualenvs named "venv-manager", "venv-agent", "venv-common", and "venv-client".
+Create three virtualenvs named `venv-manager`, `venv-agent`, `venv-common`, and `venv-client`.
 
 ## Prepare server-side source clones
 
@@ -53,10 +53,10 @@ $ pyenv local venv-common
 $ pip install -U -r requirements-dev.txt
 ```
 
-### (Optional) Link the backend.ai-common packages in the manager and agent directories to the cloned source 
+### (Optional) Symlink backend.ai-common in the manager and agent directories to the cloned source 
 
-Replace editable installation of backend.ai-common at the manager and agent virtualenvs
-with a symbolic link to the backend.ai-common source directory.
+If you do this, your changes the source code of the backend.ai-common directory will be reflected immediately to the manager and agent.
+You should install backend.ai-common dependencies into `venv-manager` and `venv-agent` as well.
 
 ```console
 $ cd "$(pyenv prefix venv-manager)/src"
@@ -83,7 +83,7 @@ $ pyenv local venv-client
 $ pip install -U -r requirements-dev.txt
 ```
 
-Inside venv-client, now you can use the `backend.ai` command for testing and debugging.
+Inside `venv-client`, now you can use the `backend.ai` command for testing and debugging.
 
 <table><tr><td>💡</td><td>
 Write a shell script like below to easily switch the API endpoint and credentials for testing:
