@@ -9,7 +9,9 @@ which does not interfere with system-default Pythons.
 ```console
 $ sudo apt-get update
 $ sudo apt-get upgrade
-$ sudo apt-get install -y build-essential git-core libreadline-dev libsqlite3-dev libssl-dev libbz2-dev libzmq3-dev tk-dev
+$ sudo apt-get install -y build-essential git-core \             # for generic C/C++ builds
+> libreadline-dev libsqlite3-dev libssl-dev libbz2-dev tk-dev \  # for Python builds
+> libzmq3-dev libsnappy-dev                                      # for Backend.AI dependency builds
 ```
 
 ### CentOS / RHEL
