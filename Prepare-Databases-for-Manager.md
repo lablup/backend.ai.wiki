@@ -1,4 +1,4 @@
-## Assumption variables
+## Guide variables
 
 Prepare the values of the following variables before working with this page and replace their occurrences with the values when you follow the guide.
 
