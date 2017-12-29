@@ -136,16 +136,26 @@ server {
 }
 ```
 
-### Install Datadog agent (optional)
+## Monitoring and Logging (optional)
+
+Backend.AI can use several 3rd-party monitoring and logging services.
+Using them is completely optional.
+
+### Install Datadog agent
 
 [Datadog](https://www.datadoghq.com) is a 3rd-party service to monitor the server resource usage.
-Use of this service is completely optional.
 
 ```console
 $ DD_API_KEY=DDAPIKEY bash -c "$(curl -L https://raw.githubusercontent.com/DataDog/dd-agent/master/packaging/datadog-agent/source/install_agent.sh)"
 ```
 
-### Configure supervisord
+### Install Raven (Sentry client)
+
+(TODO)
+
+## Configure supervisord
+
+supervisord eases the management of daemonization lifecycles of user-defined programs.
 
 ```console
 $ sudo vi /etc/supervisor/conf.d/apps.conf
