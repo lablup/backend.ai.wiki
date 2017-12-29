@@ -4,8 +4,8 @@
 
 <table>
 <tr><td><code>{NS}</code></td><td>The etcd namespace</td></tr>
-<tr><td><code>{ETCDADDR}</code></td><td>The etcd address (<code>{ETCDHOST}:{ETCDPORT}</code>)</td></tr>
-<tr><td><code>{DBADDR}</code></td><td>The etcd address (<code>{DBHOST}:{DBPORT}</code>)</td></tr>
+<tr><td><code>{ETCDADDR}</code></td><td>The etcd cluster address (<code>{ETCDHOST}:{ETCDPORT}</code>, <code>localhost:2379</code> for development setup)</td></tr>
+<tr><td><code>{DBADDR}</code></td><td>The PostgreSQL server address (<code>{DBHOST}:{DBPORT}</code>, <code>localhost:5442</code> for development setup)</td></tr>
 <tr><td><code>{DBUSER}</code></td><td>The database username (e.g., <code>postgres</code> for development setup)</td></tr>
 <tr><td><code>{DBPASS}</code></td><td>The database password (e.g., <code>develove</code> for development setup)</td></tr>
 <tr><td><code>{STRGMOUNT}</code></td><td>The path to the mounted network-shared storage.<br>(Development setup: Use an arbitrary empty directory where Docker containers can also mount as volumes — e.g., <a href="https://docs.docker.com/docker-for-mac/#file-sharing">Docker for Mac requires explicit configuration for mountable parent folders.</a>)</td></tr>
