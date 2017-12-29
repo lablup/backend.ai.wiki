@@ -19,7 +19,7 @@ to prevent conflicts with other application development environments.
 Use [pyenv](https://github.com/pyenv/pyenv) or your favorite method to install Python 3.6 or later. 
 Check out [[Install Python via pyenv]] for instructions on using pyenv.
 
-Create three virtualenvs named "venv-manager", "venv-agent", and "venv-common".
+Create three virtualenvs named "venv-manager", "venv-agent", "venv-common", and "venv-client".
 
 ## Prepare server-side source clones
 
@@ -38,27 +38,52 @@ NOTE: editable packages
 ```console
 $ cd backend.ai-manager
 $ pyenv shell venv-manager
-$ pip install -r requirements-dev.txt
+$ pip install -U -r requirements-dev.txt
 ```
 
 ```console
 $ cd backend.ai-agent
 $ pyenv shell venv-agent
-$ pip install -r requirements-dev.txt
+$ pip install -U -r requirements-dev.txt
 ```
 
 ```console
 $ cd backend.ai-common
 $ pyenv shell venv-common
-$ pip install -r requirements-dev.txt
+$ pip install -U -r requirements-dev.txt
 ```
 
-Then, replace editable installation of backend.ai-common at the manager and agent virtualenvs with a symbolic link to the backend.ai-common source directory.
+Then, replace editable installation of backend.ai-common at the manager and agent virtualenvs
+with a symbolic link to the backend.ai-common source directory.
 
 ```console
 $ ... (TODO)
 ```
 
+TIP: To avoid manually activating/deactivating virtualenvs whenever changing your working directory,
+we recommend using [direnv](https://direnv.net/) or [autoenv](https://github.com/kennethreitz/autoenv).
+
 ## Prepare client-side source clones
 
-(TODO)
+```console
+$ git clone https://github.com/lablup/backend.ai-client-py
+```
+
+```console
+$ cd backend.ai-client
+$ pyenv shell venv-client
+$ pip install -U -r requirements-dev.txt
+```
+
+Inside venv-client, now you can use the `backend.ai` command for testing and debugging.
+
+TIP: Write a shell script like below to easily switch the API endpoint and credentials for testing:
+
+```sh
+#! /bin/sh
+export BACKEND_ENDPOINT=http://127.0.0.1:8081/
+export BACKEND_ACCESS_KEY=AKIAIOSFODNN7EXAMPLE
+export BACKEND_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+```
+
+`source` the script before you test and debug the client.
