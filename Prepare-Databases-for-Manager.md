@@ -8,6 +8,7 @@ Prepare the values of the following variables before working with this page and 
 <tr><td><code>{DBADDR}</code></td><td>The etcd address (<code>{DBHOST}:{DBPORT}</code>)</td></tr>
 <tr><td><code>{DBUSER}</code></td><td>The database username (<code>postgres</code> for development setup)</td></tr>
 <tr><td><code>{DBPASS}</code></td><td>The database password (<code>develove</code> for development setup)</td></tr>
+<tr><td><code>{STRGMOUNT}</code></td><td>The path to the mounted shared storage</td></tr>
 </table>
 
 ## Load initial etcd data
@@ -38,7 +39,7 @@ You need to install a local etcdctl client.
 
 ```console
 $ ETCDCTL_API=3 etcdctl --endpoints http://{ETCDADDR} \
->                       put /sorna/{NS}/volumes/_vfroot mystorage
+>                       put /sorna/{NS}/volumes/_vfroot {STRGMOUNT}
 ```
 
 ## Database Setup
