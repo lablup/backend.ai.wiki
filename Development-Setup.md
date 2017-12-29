@@ -10,9 +10,53 @@ $ cd backend.ai
 $ docker-compose up -d
 ```
 
+This will create and start PostgreSQL, Redis, and a single-instance etcd containers.
+Note that PostgreSQL and Redis uses non-default ports by default (5442 and 6389 instead of 5432 and 6379)
+to prevent conflicts with other application development environments.
+
+## Prepare Python
+
+Use [pyenv](https://github.com/pyenv/pyenv) or your favorite method to install Python 3.6 or later.
+Check out [[Install Python via pyenv]] for instructions on using pyenv.
+Create three virtualenvs named "venv-manager", "venv-agent", and "venv-common".
+
 ## Prepare server-side source clones
 
-TODO: clone manager and agent with editable common symlinked
+Clone the Backend.AI source codes.
+
+```console
+$ git clone https://github.com/lablup/backend.ai-manager
+$ git clone https://github.com/lablup/backend.ai-agent
+$ git clone https://github.com/lablup/backend.ai-common
+```
+
+Inside each directory, install the sources as editable packages.
+
+NOTE: editable packages
+
+```console
+$ cd backend.ai-manager
+$ pyenv shell venv-manager
+$ pip install -r requirements-dev.txt
+```
+
+```console
+$ cd backend.ai-agent
+$ pyenv shell venv-agent
+$ pip install -r requirements-dev.txt
+```
+
+```console
+$ cd backend.ai-common
+$ pyenv shell venv-common
+$ pip install -r requirements-dev.txt
+```
+
+Then, replace editable installation of backend.ai-common at the manager and agent virtualenvs with a symbolic link to the backend.ai-common source directory.
+
+```console
+$ ... (TODO)
+```
 
 ## Prepare client-side source clones
 

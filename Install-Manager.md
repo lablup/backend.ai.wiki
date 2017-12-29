@@ -40,47 +40,16 @@ $ sudo apt-get install vim tmux htop
 
 ## Install latest Python
 
-You may choose your favorite method of Python installation here,
-but please ensure that it installs a version that is compatible to CPython 3.6 or higher.
-
-We highly recommend [pyenv](https://github.com/pyenv/pyenv) for installing multiple Python versions side-by-side, which does not interfere with system-default Pythons.
-
-
-### Install pyenv
-
-NOTE: Change `~/.bash_profile` accroding to your shell configuration.
-
-```console
-$ git clone https://github.com/pyenv/pyenv.git ~/.pyenv
-$ echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bash_profile
-$ echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bash_profile
-$ echo 'eval "$(pyenv init -)"' >> ~/.bash_profile
-$ source ~/.bash_profile
-$ exec $SHELL -l
-```
-
-### Install pyenv's virtualenv Plugin
-
-```console
-$ git clone https://github.com/pyenv/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
-$ echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bash_profile
-$ exec $SHELL -l
-```
-
-### Install Python via pyenv
-Install Python3 latest version. 
-
-```console
-$ pyenv install 3.6.4
-```
+Use [pyenv](https://github.com/pyenv/pyenv) or your favorite method to install Python 3.6 or later.
+Check out [[Install Python via pyenv]] for instructions on using pyenv.
+Create a virtualenv named "venv-manager".
 
 ## Install Backend.AI Manager from Source
 
 ```console
-$ pyenv virtualenv 3.6.4 v3.6.4
+$ pyenv shell venv-manager
 $ git clone --branch=master "https://github.com/lablup/backend.ai-manager" "backend.ai-manager"
 $ cd backend.ai-manager
-$ pyenv local v3.6.4
 $ pip install -U pip setuptools
 $ pip install -U -r requirements.txt
 ```
