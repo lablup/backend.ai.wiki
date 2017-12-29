@@ -33,7 +33,9 @@ $ git clone https://github.com/lablup/backend.ai-common
 
 Inside each directory, install the sources as editable packages.
 
-NOTE: editable packages
+<table><tr><td>💡</td><td>
+Editable packages makes Python to apply any changes of the source code in git clones immediately when importing the installed packages.
+</td></tr></table>
 
 ```console
 $ cd backend.ai-manager
@@ -56,7 +58,7 @@ $ pip install -U -r requirements-dev.txt
 ### (Optional) Symlink backend.ai-common in the manager and agent directories to the cloned source 
 
 If you do this, your changes the source code of the backend.ai-common directory will be reflected immediately to the manager and agent.
-You should install backend.ai-common dependencies into `venv-manager` and `venv-agent` as well.
+You should install backend.ai-common dependencies into `venv-manager` and `venv-agent` as well, but this is already done in the previous step.
 
 ```console
 $ cd "$(pyenv prefix venv-manager)/src"
