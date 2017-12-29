@@ -166,6 +166,8 @@ $ DD_API_KEY={DDAPIKEY} bash -c "$(curl -L https://raw.githubusercontent.com/Dat
 
 supervisord eases the management of daemonization lifecycles of user-defined programs.
 
+#### supervisord application config
+
 ```console
 $ sudo vi /etc/supervisor/conf.d/apps.conf
 ```
@@ -178,8 +180,25 @@ stopasgroup = true
 command = /home/devops/run-manager.sh
 ```
 
+#### pyenv + venv initialization script for non-login shells
+
 ```console
-$ sudo vi /home/devops/run-manager.sh
+$ vi /home/devops/init-venv.sh
+```
+
+```shell
+#!/bin/bash
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+pyenv shell venv-manager
+```
+
+#### The main program managed by supervisord
+
+```console
+$ vi /home/devops/run-manager.sh
 ```
 
 ```shell
