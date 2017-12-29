@@ -14,6 +14,7 @@
     - Configure nginx, logging and monitoring, supervisord
     - [[Prepare Databases for Manager]]
   - [[Install Agent]]
+    - [[Install CUDA]] (optional)
     - [[Install Docker]]
     - [[Install Python via pyenv]]
 * [[Development Setup]]
