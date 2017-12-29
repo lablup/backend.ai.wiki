@@ -1,4 +1,5 @@
 * [[Home]]
+* [[Server Concepts]]
 * [[Install On Clouds]]
   - [[Install Manager]]
     - [[Install Python via pyenv]]
