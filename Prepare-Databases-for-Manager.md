@@ -7,16 +7,16 @@ By default you can pull the images listed in the sample via `docker pull lablup/
 
 ```console
 $ python -m ai.backend.manager.cli etcd update-kernels \
-  --namespace={NS} --etcd-addr={ETCDADDR} \
-  -f image-metadata.sample.yml
+>        --namespace={NS} --etcd-addr={ETCDADDR} \
+>        -f image-metadata.sample.yml
 ```
 
 #### Load image aliases
 
 ```console
 $ python -m ai.backend.manager.cli etcd update-aliases \
-  --namespace={NS} --etcd-addr={ETCDADDR} \
-  -f image-aliases.sample.yml
+>        --namespace={NS} --etcd-addr={ETCDADDR} \
+>        -f image-aliases.sample.yml
 ```
 
 #### Set the default storage mount for virtual folders
@@ -25,7 +25,8 @@ You need to install a local etcdctl client.
 [Unfortunately,](https://github.com/coreos/etcd/issues/7487) the client is always distributed with the server (which we don't need because we already installed our etcd cluster separately).  To get the client executable only, grab it from a decompressed release binary tar [downloaded from here](https://github.com/coreos/etcd/releases).  Ensure that the binary version matches with your cluster version.  Since the client executable is self-contained, you don't need to install or configure anything else.
 
 ```console
-$ ETCDCTL_API=3 etcdctl --endpoints http://{ETCDADDR} put /sorna/{NS}/volumes/_vfroot mystorage
+$ ETCDCTL_API=3 etcdctl --endpoints http://{ETCDADDR} \
+>                       put /sorna/{NS}/volumes/_vfroot mystorage
 ```
 
 ### Create a new database
@@ -72,6 +73,6 @@ Then pour it to the database:
 
 ```
 $ python -m ai.backend.manager.cli \
-  --db-addr={DBHOST}:{DBPORT} --db-user={DBUSER} --db-password={DBPASS} --db-name=backend \
-  fixture populate example_keypair
+>        --db-addr={DBHOST}:{DBPORT} --db-user={DBUSER} --db-password={DBPASS} --db-name=backend \
+>        fixture populate example_keypair
 ```
