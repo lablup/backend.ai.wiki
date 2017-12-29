@@ -1,13 +1,13 @@
 ## Assumption variables
 
-Prepare the value of the following variables before working with this guide page.
+Prepare the value of the following variables before working with this page and replace their occurrences when you follow the guide.
 
 <table>
 <tr><td><code>{NS}</code></td><td>The etcd namespace</td></tr>
 <tr><td><code>{ETCDADDR}</code></td><td>The etcd address (<code>{ETCDHOST}:{ETCDPORT}</code>)</td></tr>
 <tr><td><code>{DBADDR}</code></td><td>The etcd address (<code>{DBHOST}:{DBPORT}</code>)</td></tr>
 <tr><td><code>{DBUSER}</code></td><td>The database username (<code>postgres</code> for development setup)</td></tr>
-<tr><td><code>{DBPASS}</code></td><td>The database username (<code>develove</code> for development setup)</td></tr>
+<tr><td><code>{DBPASS}</code></td><td>The database password (<code>develove</code> for development setup)</td></tr>
 </table>
 
 ## Load initial etcd data
