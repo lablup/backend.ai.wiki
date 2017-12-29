@@ -1,4 +1,5 @@
 We assume that your system is configured with a sudoable admin user named `devops`.
+Also, you should already have a running etcd cluster, PostgreSQL and Redis servers as guided in previous step guides.
 
 ## Install dependencies for daemonization
 
