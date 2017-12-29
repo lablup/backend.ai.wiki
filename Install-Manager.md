@@ -7,7 +7,7 @@ We assume that your system is configured with a sudoable admin user named `devop
 ```console
 $ sudo apt-get update
 $ sudo apt-get upgrade
-$ sudo apt-get install -y ca-certificates nginx redis-tools supervisor
+$ sudo apt-get install -y ca-certificates git-core nginx supervisor
 ```
 
 Here are some optional but useful packages:
