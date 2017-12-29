@@ -40,9 +40,10 @@ $ sudo apt-get install vim tmux htop
 
 ## Install latest Python
 
-Use [pyenv](https://github.com/pyenv/pyenv) or your favorite method to install Python 3.6 or later.
+Use [pyenv](https://github.com/pyenv/pyenv) or your favorite method to install Python 3.6 or later. 
 Check out [[Install Python via pyenv]] for instructions on using pyenv.
-Create a virtualenv named "venv-manager".
+
+Then, create a virtualenv named "venv-manager".
 
 ## Install Backend.AI Manager from Source
 

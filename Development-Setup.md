@@ -16,8 +16,9 @@ to prevent conflicts with other application development environments.
 
 ## Prepare Python
 
-Use [pyenv](https://github.com/pyenv/pyenv) or your favorite method to install Python 3.6 or later.
+Use [pyenv](https://github.com/pyenv/pyenv) or your favorite method to install Python 3.6 or later. 
 Check out [[Install Python via pyenv]] for instructions on using pyenv.
+
 Create three virtualenvs named "venv-manager", "venv-agent", and "venv-common".
 
 ## Prepare server-side source clones
