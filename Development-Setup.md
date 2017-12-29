@@ -16,11 +16,9 @@ This will create and start PostgreSQL, Redis, and a single-instance etcd contain
 Note that PostgreSQL and Redis uses non-default ports by default (5442 and 6389 instead of 5432 and 6379)
 to prevent conflicts with other application development environments.
 
-## Prepare Python
+## Prepare Python 3.6+
 
-Use [pyenv](https://github.com/pyenv/pyenv) or your favorite method to install Python 3.6 or later. 
-Check out [[Install Python via pyenv]] for instructions on using pyenv.
-
+Check out [[Install Python via pyenv]] for instructions.  
 Create three virtualenvs named `venv-manager`, `venv-agent`, `venv-common`, and `venv-client`.
 
 ## Prepare server-side source clones
