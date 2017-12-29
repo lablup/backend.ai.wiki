@@ -60,11 +60,6 @@ with a symbolic link to the backend.ai-common source directory.
 $ ... (TODO)
 ```
 
-<table><tr><td>💡</td><td>
-`pyenv local` creates a hidden `.python-version` file at each directory specifying the Python version/virtualenv recongnized by pyenv.
-Any pyenv-enabled shells will automagically activate/deactivate this version/virtualenv when going in/out such directories.
-</td></tr></table>
-
 
 ## Prepare client-side source clones
 

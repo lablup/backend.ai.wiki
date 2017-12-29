@@ -20,7 +20,7 @@ Some useful pyenv commands are:
    ...
 ```
 
-## Install pyenv's virtualenv Plugin
+## Install pyenv's virtualenv plugin
 
 ```console
 $ git clone https://github.com/pyenv/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
@@ -38,7 +38,7 @@ Install Python3 latest version.
 $ pyenv install 3.6.4
 ```
 
-## Create a virtualenv
+## Create a virtualenv using a specific Python version
 
 Change "myvenv" to specific names required in other guide pages.
 
@@ -46,8 +46,22 @@ Change "myvenv" to specific names required in other guide pages.
 $ pyenv virtualenv 3.6.4 myvenv
 ```
 
-## Activate the virtualenv for the Current Shell
+## Activate the virtualenv for the current shell
 
 ```console
 $ pyenv shell myvenv
 ```
+
+## Activate the virtualenv when your shell goes into a directory
+
+```console
+$ cd some-directory
+$ pyenv local myvenv
+```
+
+<table><tr><td>💡</td><td>
+
+`pyenv local` creates a hidden `.python-version` file at each directory specifying the Python version/virtualenv recongnized by pyenv.
+Any pyenv-enabled shells will automagically activate/deactivate this version/virtualenv when going in/out such directories.
+
+</td></tr></table>
