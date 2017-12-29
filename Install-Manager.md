@@ -95,7 +95,7 @@ server {
 }
 ```
 
-### (For Production) With SSL
+### (For production) With SSL
 
 ```config
 ssl_session_cache shared:SSL:10m;
