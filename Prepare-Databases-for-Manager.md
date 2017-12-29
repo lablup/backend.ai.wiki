@@ -14,7 +14,7 @@
 ## Load initial etcd data
 
 ```console
-cd backend.ai-manager
+$ cd backend.ai-manager
 ```
 
 Copy and edit `sample-configs/image-metadata.sample.yml` and `sample-configs/image-aliases.sample.yml` according to your setup.
