@@ -17,8 +17,8 @@ Also, you should already have a running etcd cluster, PostgreSQL and Redis serve
 
 ### Optional variables
 <table>
-<tr><td><code>{SSLCERT}</code></td><td>The SSL certificate (bundled with CA chain certificates)</td></tr>
-<tr><td><code>{SSLPKEY}</code></td><td>The SSL private key</td></tr>
+<tr><td><code>{SSLCERT}</code></td><td>The path to your SSL certificate (bundled with CA chain certificates)</td></tr>
+<tr><td><code>{SSLPKEY}</code></td><td>The path to your SSL private key</td></tr>
 <tr><td><code>{S3AKEY}</code></td><td>The access key for AWS S3 or compatible services</td></tr>
 <tr><td><code>{S3SKEY}</code></td><td>The secret key for AWS S3 or compatible services</td></tr>
 <tr><td><code>{DDAPIKEY}</code></td><td>The Datadog API key</td></tr>
