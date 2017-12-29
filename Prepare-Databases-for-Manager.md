@@ -13,7 +13,11 @@
 
 ## Load initial etcd data
 
-Edit `image-metadata.sample.yml` and `image-aliases.sample.yml` according to your setup.
+```console
+cd backend.ai-manager
+```
+
+Copy and edit `sample-configs/image-metadata.sample.yml` and `sample-configs/image-aliases.sample.yml` according to your setup.
 By default you can pull the images listed in the sample via `docker pull lablup/kernel-xxxx:tag` as they are hosted on the public Docker registry.
 
 ### Load image registry metadata
