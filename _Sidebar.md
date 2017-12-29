@@ -4,8 +4,8 @@
     - Configure nginx, logging and monitoring, supervisord
     - [[Prepare Databases for Manager]]
   - [[Install Agent]]
-    - [[Install Python via pyenv]]
     - [[Install Docker]]
+    - [[Install Python via pyenv]]
   - [[Configure Autoscaling]]
 * [[Install On Premise]]
   - [[Install Manager]]
@@ -13,6 +13,7 @@
     - Configure nginx, logging and monitoring, supervisord
     - [[Prepare Databases for Manager]]
   - [[Install Agent]]
+    - [[Install Docker]]
     - [[Install Python via pyenv]]
 * [[Development Setup]]
   - [[Install Docker]]
