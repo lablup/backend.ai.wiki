@@ -1,6 +1,6 @@
 For platform-specific instructions, please consult [the official documentation](https://docs.docker.com/engine/installation/).
 
-## Install docker-compose
+## Install docker-compose (only for development setup)
 
 You need to install docker-compose separately.  
 Check out [the official documentation](https://docs.docker.com/compose/install/).
@@ -13,5 +13,9 @@ To do so without sudo, add yourself to the system `docker` group.
 ```console
 $ sudo usermod -aG docker $USER
 ```
+
+## Install nvidia-docker (only for agents)
+
+Check out [the official repository](https://github.com/NVIDIA/nvidia-docker) for instructions.
 
 It will work after restarting your login session.
