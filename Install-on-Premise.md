@@ -1,4 +1,5 @@
 1. Prepare the instances and databases.
+   - 1x SSL certificate with a private key for your own domain (for production)
    - 1x gateway server
    - 1x agent server
    - 1x PostgreSQL server
@@ -7,7 +8,7 @@
      - It is up to you whether to setup a HA-enabled multi-server cluster or a single-server cluster with backups.
      - Check out [[this page|Install etcd]] for details.
    - 1x network-accessible storage server (NAS) with NFS/SMB mounts
-   - All should be in the same private network (LAN).
+     - All should be in the same private network (LAN).
    - Depending on the cluster size, different service daemons may run on the same physical server.
 1. [[Install Manager]]
 1. [[Install Agent]]

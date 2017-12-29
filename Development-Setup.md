@@ -37,19 +37,19 @@ NOTE: editable packages
 
 ```console
 $ cd backend.ai-manager
-$ pyenv shell venv-manager
+$ pyenv local venv-manager
 $ pip install -U -r requirements-dev.txt
 ```
 
 ```console
 $ cd backend.ai-agent
-$ pyenv shell venv-agent
+$ pyenv local venv-agent
 $ pip install -U -r requirements-dev.txt
 ```
 
 ```console
 $ cd backend.ai-common
-$ pyenv shell venv-common
+$ pyenv local venv-common
 $ pip install -U -r requirements-dev.txt
 ```
 
@@ -60,8 +60,11 @@ with a symbolic link to the backend.ai-common source directory.
 $ ... (TODO)
 ```
 
-TIP: To avoid manually activating/deactivating virtualenvs whenever changing your working directory,
-we recommend using [direnv](https://direnv.net/) or [autoenv](https://github.com/kennethreitz/autoenv).
+<table><tr><td><g-emoji alias="bulb" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f4a1.png" ios-version="6.0">💡</g-emoji></td><td>
+FYI: `pyenv local` creates a hidden `.python-version` file at each directory specifying the Python version/virtualenv recongnized by pyenv.
+pyenv-enabled shells will automatically activate/deactivate this version/virtualenv when going in/out such directories.
+</td></tr></table>
+
 
 ## Prepare client-side source clones
 
@@ -71,13 +74,14 @@ $ git clone https://github.com/lablup/backend.ai-client-py
 
 ```console
 $ cd backend.ai-client
-$ pyenv shell venv-client
+$ pyenv local venv-client
 $ pip install -U -r requirements-dev.txt
 ```
 
 Inside venv-client, now you can use the `backend.ai` command for testing and debugging.
 
-TIP: Write a shell script like below to easily switch the API endpoint and credentials for testing:
+<table><tr><td><g-emoji alias="bulb" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f4a1.png" ios-version="6.0">💡</g-emoji></td><td>
+Write a shell script like below to easily switch the API endpoint and credentials for testing:
 
 ```sh
 #! /bin/sh
@@ -87,3 +91,4 @@ export BACKEND_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 ```
 
 `source` the script before you test and debug the client.
+</td></tr></table>

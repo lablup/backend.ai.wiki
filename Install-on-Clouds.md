@@ -1,4 +1,5 @@
 1. Prepare the instances and databases.
+   - 1x SSL certificate with a private key for your own domain (for production)
    - 1x gateway instance (e.g., t2.xlarge on AWS)
    - 1x agent instances (e.g., t2.medium / p2.xlarge on AWS -- for minimal testing)
    - 1x PostgreSQL instance (e.g., AWS RDS)
