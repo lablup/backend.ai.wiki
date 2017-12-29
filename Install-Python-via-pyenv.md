@@ -1,6 +1,21 @@
 We highly recommend [pyenv](https://github.com/pyenv/pyenv) to install multiple Python versions side-by-side,
 which does not interfere with system-default Pythons.
 
+
+## Install dependencies for building Python
+
+### Ubuntu
+
+```console
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo apt-get install -y build-essential git-core libreadline-dev libsqlite3-dev libssl-dev libbz2-dev libzmq3-dev tk-dev
+```
+
+### CentOS / RHEL
+
+(TODO)
+
 ## Install pyenv
 
 NOTE: Change `~/.profile` accroding to your shell and system configuration if needed.
