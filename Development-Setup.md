@@ -53,11 +53,21 @@ $ pyenv local venv-common
 $ pip install -U -r requirements-dev.txt
 ```
 
-Then, replace editable installation of backend.ai-common at the manager and agent virtualenvs
+### (Optional) Link the backend.ai-common packages in the manager and agent directories to the cloned source 
+
+Replace editable installation of backend.ai-common at the manager and agent virtualenvs
 with a symbolic link to the backend.ai-common source directory.
 
 ```console
-$ ... (TODO)
+$ cd "$(pyenv prefix venv-manager)/src"
+$ mv backend.ai-common backend.ai-common-backup
+$ ln -s "~/backend.ai-common" backend.ai-common
+```
+
+```console
+$ cd "$(pyenv prefix venv-agent)/src"
+$ mv backend.ai-common backend.ai-common-backup
+$ ln -s "~/backend.ai-common" backend.ai-common
 ```
 
 
