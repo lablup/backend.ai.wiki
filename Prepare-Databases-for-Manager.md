@@ -1,9 +1,21 @@
-### Load initial etcd data
+## Assumption variables
+
+Prepare the value of the following variables before working with this guide page.
+
+<table>
+<tr><td><code>{NS}</code></td><td>The etcd namespace</td></tr>
+<tr><td><code>{ETCDADDR}</code></td><td>The etcd address (<code>{ETCDHOST}:{ETCDPORT}</code>)</td></tr>
+<tr><td><code>{DBADDR}</code></td><td>The etcd address (<code>{DBHOST}:{DBPORT}</code>)</td></tr>
+<tr><td><code>{DBUSER}</code></td><td>The database username (<code>postgres</code> for development setup)</td></tr>
+<tr><td><code>{DBPASS}</code></td><td>The database username (<code>develove</code> for development setup)</td></tr>
+</table>
+
+## Load initial etcd data
 
 Edit `image-metadata.sample.yml` and `image-aliases.sample.yml` according to your setup.
 By default you can pull the images listed in the sample via `docker pull lablup/kernel-xxxx:tag` as they are hosted on the public Docker registry.
 
-#### Load image registry metadata
+### Load image registry metadata
 
 ```console
 $ python -m ai.backend.manager.cli etcd update-kernels \
@@ -29,6 +41,8 @@ $ ETCDCTL_API=3 etcdctl --endpoints http://{ETCDADDR} \
 >                       put /sorna/{NS}/volumes/_vfroot mystorage
 ```
 
+## Database Setup
+
 ### Create a new database
 
 ```console
@@ -40,7 +54,7 @@ postgres=# CREATE DATABASE backend;
 postgres=# \q
 ```
 
-### Set up database schema
+### Install database schema
 
 Backend.AI uses [alembic](http://alembic.zzzcomputing.com/en/latest/) to manage database schema and its migration during version upgrades.
 First, localize the sample config:
