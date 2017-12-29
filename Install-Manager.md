@@ -61,6 +61,8 @@ $ pip install -U -r requirements.txt
 $ sudo vi /etc/nginx/sites-available/gateway
 ```
 
+### (For testing) Without SSL
+
 ```config
 map http_connection connection_upgrade {
     default upgrade;
@@ -93,7 +95,7 @@ server {
 }
 ```
 
-### (optional) Configure NGINX to support ssl 
+### (For Production) With SSL
 
 ```config
 ssl_session_cache shared:SSL:10m;
@@ -134,38 +136,13 @@ server {
 }
 ```
 
-
 ### Install Datadog agent (optional)
+
+[Datadog](https://www.datadoghq.com) is a 3rd-party service to monitor the server resource usage.
+Use of this service is completely optional.
 
 ```console
 $ DD_API_KEY=DDAPIKEY bash -c "$(curl -L https://raw.githubusercontent.com/DataDog/dd-agent/master/packaging/datadog-agent/source/install_agent.sh)"
-```
-
-### Load initial etcd data
-
-Edit `image-metadata.sample.yml` and `image-aliases.sample.yml` according to your setup.
-By default you can pull the images listed in the sample via `docker pull lablup/kernel-xxxx:tag` as they are hosted on the public Docker registry.
-
-#### Load image registry metadata
-
-```console
-$ python -m ai.backend.manager.cli etcd update-kernels \
-  --namespace=NS --etcd-addr=ETCDADDR \
-  -f image-metadata.sample.yml
-```
-
-#### Load image aliases
-
-```console
-$ python -m ai.backend.manager.cli etcd update-aliases \
-  --namespace=NS --etcd-addr=ETCDADDR \
-  -f image-aliases.sample.yml
-```
-
-#### Set the default storage mount for virtual folders
-
-```console
-$ ETCDCTL_API=3 etcdctl put /sorna/NS/volumes/_vfroot mystorage
 ```
 
 ### Configure supervisord
@@ -210,55 +187,9 @@ python -m ai.backend.gateway.server \
 
 ## Initialize database and load intial fixtures
 
-### Create a new database
+See the [[Prepare Databases for Manager]] guide.
 
-```console
-$ psql -h DBHOST -U DBPASS
-```
-
-```
-postgres=# CREATE DATABASE backend;
-postgres=# \q
-```
-
-### Set up database schema
-
-Backend.AI uses [alembic](http://alembic.zzzcomputing.com/en/latest/) to manage database schema and its migration during version upgrades.
-First, localize the sample config:
-
-```console
-$ cp alembic.ini.sample alembic.ini
-```
-
-Modify the line where `sqlalchemy.url` is set.
-You may use the following shell command:
-(ensure that special characters in your password are properly escaped)
-
-```console
-$ sed -i'' -e 's!^sqlalchemy.url = .*$!sqlalchemy.url = postgresql://DBUSER:DBPASS@DBHOST/backend!' alembic.ini
-```
-
-```console
-$ python -m ai.backend.manager.cli schema oneshot head
-```
-
-NOTE: All sub-commands under "schema" uses alembic.ini to establish database connections.
-
-### Load initial fixtures
-
-Edit `ai/backend/manager/models/fixtures.py` so that you have a randomized admin keypair.
-
-<p style="color:red">**(TODO: automate here!)**</p>
-
-Then pour it to the database:
-
-```
-$ python -m ai.backend.manager.cli \
-  --db-addr=DBHOST:DBPORT --db-user=DBUSER --db-password=DBPASS --db-name=backend \
-  fixture populate example_keypair
-```
-
-## restart nginx
+## Restart nginx
 
 ```console
 $ sudo cp /etc/nginx/sites-enabled/default ../nginx.site-enabled.default
