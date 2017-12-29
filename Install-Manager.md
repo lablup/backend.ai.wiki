@@ -182,17 +182,17 @@ export AWS_SECRET_ACCESS_KEY="S3SKEY"
 export DATADOG_API_KEY=DDAPIKEY
 export DATADOG_APP_KEY=DDAPPKEY
 export RAVEN_URI="SENTRYURL"
-python -m ai.backend.gateway.server \
-       --db-addr=DBHOST:DBPORT \
-       --db-user=DBUSER \
-       --db-password='DBPASS' \
-       --db-name=backend \
-       --etcd-addr ETCDHOST:ETCDPORT\
-       --namespace NS \
-       --redis-addr REDISHOST:REDISPORT \
-       --events-port 5002 \
-       --service-ip 127.0.0.1 \
-       --service-port 8081
+exec python -m ai.backend.gateway.server \
+            --db-addr=DBHOST:DBPORT \
+            --db-user=DBUSER \
+            --db-password='DBPASS' \
+            --db-name=backend \
+            --etcd-addr ETCDHOST:ETCDPORT\
+            --namespace NS \
+            --redis-addr REDISHOST:REDISPORT \
+            --events-port 5002 \
+            --service-ip 127.0.0.1 \
+            --service-port 8081
 ```
 
 ## Initialize database and load intial fixtures
