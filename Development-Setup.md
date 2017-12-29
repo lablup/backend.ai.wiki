@@ -6,9 +6,10 @@ First install an appropriate version of Docker (later than 2017.03 version) and 
 Check out the [[Install Docker]] guide.
 
 ```console
-$ git clone https://github.com/lablup/backend.ai.git
+$ git clone https://github.com/lablup/backend.ai
 $ cd backend.ai
 $ docker-compose up -d
+$ docker ps  # you should see 3 containers running
 ```
 
 This will create and start PostgreSQL, Redis, and a single-instance etcd containers.
@@ -89,6 +90,7 @@ $ pip install -U -r requirements-dev.txt
 Inside `venv-client`, now you can use the `backend.ai` command for testing and debugging.
 
 <table><tr><td>💡</td><td>
+
 Write a shell script like below to easily switch the API endpoint and credentials for testing:
 
 ```sh
@@ -98,5 +100,9 @@ export BACKEND_ACCESS_KEY=AKIAIOSFODNN7EXAMPLE
 export BACKEND_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 ```
 
-`source` the script before you test and debug the client.
+`source` this script before you test and debug the client.
 </td></tr></table>
+
+## Initialize databases and load fixtures
+
+Check out the [[Prepare Databases for Manager]] guide.
