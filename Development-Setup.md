@@ -60,9 +60,9 @@ with a symbolic link to the backend.ai-common source directory.
 $ ... (TODO)
 ```
 
-<table><tr><td><g-emoji alias="bulb" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f4a1.png" ios-version="6.0">💡</g-emoji></td><td>
-FYI: `pyenv local` creates a hidden `.python-version` file at each directory specifying the Python version/virtualenv recongnized by pyenv.
-pyenv-enabled shells will automatically activate/deactivate this version/virtualenv when going in/out such directories.
+<table><tr><td>💡</td><td>
+`pyenv local` creates a hidden `.python-version` file at each directory specifying the Python version/virtualenv recongnized by pyenv.
+Any pyenv-enabled shells will automagically activate/deactivate this version/virtualenv when going in/out such directories.
 </td></tr></table>
 
 
@@ -80,7 +80,7 @@ $ pip install -U -r requirements-dev.txt
 
 Inside venv-client, now you can use the `backend.ai` command for testing and debugging.
 
-<table><tr><td><g-emoji alias="bulb" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f4a1.png" ios-version="6.0">💡</g-emoji></td><td>
+<table><tr><td>💡</td><td>
 Write a shell script like below to easily switch the API endpoint and credentials for testing:
 
 ```sh
