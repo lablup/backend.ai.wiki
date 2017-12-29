@@ -6,7 +6,7 @@
    - 1x Redis instance (e.g., AWS ElasticCache)
    - 1x etcd cluster
      - It is up to you whether to setup a HA-enabled multi-instance cluster or a single-instance cluster with storage backups.
-     - Check out [[this page|Install etcd]] for details.
+     - Check out [[this page|Install etcd]] for details. If you install etcd on the same instance where the manager runs, you could try using docker-compose configuration in this meta-repository's code.
    - 1x cloud file system (e.g., AWS EFS, Azure FileShare)
    - All should be in the same virtual private network.
 1. [[Install Manager]]
