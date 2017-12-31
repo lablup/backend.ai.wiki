@@ -34,15 +34,15 @@ If not specified, Backend.AI will just skip uploading generated files.
 ### Ubuntu
 
 ```console
-$ sudo apt-get update
-$ sudo apt-get upgrade
+$ sudo apt-get -y update
+$ sudo apt-get -y dist-upgrade
 $ sudo apt-get install -y ca-certificates git-core nginx supervisor
 ```
 
 Here are some optional but useful packages:
 
 ```console
-$ sudo apt-get install vim tmux htop
+$ sudo apt-get install -y vim tmux htop
 ```
 
 ### CentOS / RHEL
@@ -147,7 +147,7 @@ server {
 
 ## Monitoring and Logging (optional)
 
-Backend.AI can use several 3rd-party monitoring and logging services.
+The Backend.AI can use several 3rd-party monitoring and logging services.
 Using them is completely optional.
 
 ### Install Datadog agent
