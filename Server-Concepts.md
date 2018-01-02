@@ -15,7 +15,7 @@ This means that a single compute session may have multiple kernels across differ
 ### Manager and Agents
 
 Backend.AI manager is the central governer of the cluster.
-It accepts user requests, create/destroy the kernels, and route code execution requests to appropriate agents and kernels.
+It accepts user requests, creates/destroys the kernels, and routes code execution requests to appropriate agents and kernels.
 It also collects the output of kernels and respond the users with them.
 
 Backend.AI agent is a small daemon installed onto individual worker servers to control them.
