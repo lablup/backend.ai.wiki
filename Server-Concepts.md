@@ -20,6 +20,7 @@ It also collects the output of kernels and respond the users with them.
 
 Backend.AI agent is a small daemon installed onto individual worker servers to control them.
 It manages and monitors the lifecycle of kernel containers, and also mediates the input/output of kernels.
+Each agent also reports the resource capacity and status of its server, so that the manager can assign new kernels on idle servers to load balance.
 
 ### Cluster Networking
 
