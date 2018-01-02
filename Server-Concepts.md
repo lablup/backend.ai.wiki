@@ -6,19 +6,29 @@ Each border-connected group of components is intended to be run on the same serv
 For example, you can use separate servers for the nginx reverse-proxy and the Backend.AI manager or run both on a single server.
 In the [[development setup]], all these components run on a single PC such as your laptop.
 
-### Cluster Setup
+### Kernels
+
+In Backend.AI, we generally call the containers spawned upon user requests as kernels.
+In detail, what the user requests is a compute session (with user-provided options), and kernels are the members of that session.
+This means that a single compute session may have multiple kernels across different agent servers for parallel and distribute processing.
+
+### Manager and Agents
+
+Backend.AI manager is the central governer of the cluster.
+It accepts user requests, create/destroy the kernels, and route code execution requests to appropriate agents and kernels.
+It also collects the output of kernels and respond the users with them.
+
+Backend.AI agent is a small daemon installed onto individual worker servers to control them.
+It manages and monitors the lifecycle of kernel containers, and also mediates the input/output of kernels.
+
+### Cluster Networking
 
 You may use your own on-premise server farm or a public cloud service such as AWS, GCP, or Azure.
 The primary requirements are:
 
 * The manager server (the HTTPS 443 port) should be exposed to the public Internet or the network that your client can access.
 * The manager, agents, and all other database/storage servers should reside at the same local private network where any traffic between them are transparently allowed.
-
-### Kernels
-
-In Backend.AI, we generally call the containers spawned upon user requests as kernels.
-In detail, what the user requests is a compute session (with user-provided options), and kernels are the members of that session.
-This means that a single compute session may have multiple kernels across different agent servers for parallel and distribute processing.
+* For high-volume big-data processing, you may want to separate the network for the storage using a secondary network interface on each server.
 
 ### Databases
 
