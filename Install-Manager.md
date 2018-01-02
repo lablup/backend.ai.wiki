@@ -225,6 +225,7 @@ $ sudo systemctl restart nginx
 
 ## Finally, Run!
 ```console
+$ sudo supervisorctl reread
 $ sudo supervisorctl start backendai-manager
 $ sudo service nginx restart
 ```
