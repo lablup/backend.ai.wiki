@@ -14,6 +14,12 @@ The primary requirements are:
 * The manager server (the HTTPS 443 port) should be exposed to the public Internet or the network that your client can access.
 * The manager, agents, and all other database/storage servers should reside at the same local private network where any traffic between them are transparently allowed.
 
+### Kernels
+
+In Backend.AI, we generally call the containers spawned upon user requests as kernels.
+In detail, what the user requests is a compute session (with user-provided options), and kernels are the members of that session.
+This means that a single compute session may have multiple kernels across different agent servers for parallel and distribute processing.
+
 ### Databases
 
 Redis and PostgreSQL are used to keep track of liveness of agents and compute sessions (which may be composed of one or more kernels).
