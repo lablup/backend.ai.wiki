@@ -1,3 +1,5 @@
+Here we describe what the core components of Backend.AI do and why/how we use 3rd-party components.
+
 <img src="https://raw.githubusercontent.com/wiki/lablup/backend.ai/images/server-architecture.svg?sanitize=true" alt="Server architecture diagram">
 
 The above diagram shows a brief Backend.AI server-side architecture where the components are what you need to install and configure.
