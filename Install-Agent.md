@@ -67,7 +67,7 @@ $ sudo vi /etc/supervisor/conf.d/apps.conf
 ```
 
 ```dosini
-[program:backendai-manager]
+[program:backendai-agent]
 user = devops
 stopsignal = TERM
 stopasgroup = true
@@ -114,4 +114,10 @@ exec python -m ai.backend.agent.server \
             --etcd-addr {ETCDADDR} \
             --namespace {NS} \
             --scratch-root=/var/cache/scratches
+```
+
+## Finally, Run!
+
+```console
+$ sudo supervisorctl start backendai-agent
 ```
