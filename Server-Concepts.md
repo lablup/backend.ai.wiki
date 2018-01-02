@@ -17,7 +17,7 @@ The primary requirements are:
 ### Databases
 
 Redis and PostgreSQL are used to keep track of liveness of agents and compute sessions (which may be composed of one or more kernels).
-They also stores user metadata such as keypairs and resource usage statistics.
+They also store user metadata such as keypairs and resource usage statistics.
 You can just follow standard installation procedures for them.
 To spin up your Backend.AI cluster for the first time, you need to load the SQL schema into the PostgreSQL server, but nothing is required for the Redis server.
 Please check out the installation guides for details.
