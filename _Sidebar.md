@@ -2,24 +2,15 @@
 * [[Server Concepts]]
 * [[Install On Clouds]]
   - [[Install Manager]]
-    - [[Install Python via pyenv]]
-    - Configure nginx, logging and monitoring, supervisord
-    - [[Prepare Databases for Manager]]
   - [[Install Agent]]
-    - [[Install Docker]]
-    - [[Install Python via pyenv]]
   - [[Configure Autoscaling]]
 * [[Install On Premise]]
   - [[Install Manager]]
-    - [[Install Python via pyenv]]
-    - Configure nginx, logging and monitoring, supervisord
-    - [[Prepare Databases for Manager]]
   - [[Install Agent]]
-    - [[Install CUDA]] (optional)
-    - [[Install Docker]]
-    - [[Install Python via pyenv]]
 * [[Development Setup]]
+* Shared Guides
   - [[Install Docker]]
   - [[Install Python via pyenv]]
-  - Clone sources and prepare virtualenvs
+  - [[Install Monitoring and Logging Tools]]
   - [[Prepare Databases for Manager]]
+  - [[Install CUDA]]
