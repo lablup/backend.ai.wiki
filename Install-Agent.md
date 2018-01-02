@@ -41,6 +41,10 @@ $ sudo apt-get install -y vim tmux htop
 
 (TODO)
 
+## Prepare CUDA (if available)
+
+Check out the [[Install CUDA]] guide.
+
 ## Prepare Python 3.6+
 
 Check out [[Install Python via pyenv]] for instructions.
