@@ -11,4 +11,4 @@ To download the driver and CUDA toolkit directly from NVIDIA, [visit here](https
 ## Let Backend.AI to utilize GPUs
 
 If an agent server has properly configured nvidia-docker (ref: [[Install Docker]]) with working host-side drivers and the agent's Docker daemon has GPU-enabled kernel images, there is *nothing* to do special.
-Backend.AI tracks the GPU capacity just like CPU cores and RAM, and use that information to schedule and assign GPU-enabled kernels.
+Backend.AI tracks the GPU capacity just like CPU cores and RAM, and uses that information to schedule and assign GPU-enabled kernels.
