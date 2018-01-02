@@ -16,6 +16,6 @@ $ sudo usermod -aG docker $USER
 
 It will work after restarting your login session.
 
-## Install nvidia-docker (only for agents)
+## Install nvidia-docker (only for GPU-enabled agents)
 
 Check out [the official repository](https://github.com/NVIDIA/nvidia-docker) for instructions.
