@@ -116,8 +116,20 @@ exec python -m ai.backend.agent.server \
             --scratch-root=/var/cache/scratches
 ```
 
+## Prepare Kernel Images
+
+You need to pull the kernel container images first to actually spawn compute sessions.
+
+```console
+$ docker pull lablup/kernel-python:latest
+$ docker pull lablup/kernel-python:3.6
+```
+
+For the full list of publicly available kernels, [check out the kernels repository.](https://github.com/lablup/backend.ai-kernels)
+
 ## Finally, Run!
 
 ```console
+$ sudo supervisorctl reread
 $ sudo supervisorctl start backendai-agent
 ```
