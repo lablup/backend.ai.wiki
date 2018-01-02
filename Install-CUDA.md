@@ -7,3 +7,8 @@ Since Backend.AI's kernel container images ship all the necessary libraries and 
 Please search for this topic on the Internet, as Linux distributions often provide their own driver packages and optimized method to install CUDA.
 
 To download the driver and CUDA toolkit directly from NVIDIA, [visit here](https://developer.nvidia.com/cuda-downloads).
+
+## Let Backend.AI to utilize GPUs
+
+If an agent server has properly configured nvidia-docker (ref: [[Install Docker]]) with working host-side drivers and the agent's Docker daemon has GPU-enabled kernel images, there is *nothing* to do special.
+Backend.AI tracks the GPU capacity just like CPU cores and RAM, and use that information to schedule and assign GPU-enabled kernels.
