@@ -15,7 +15,7 @@ In detail, what the user requests is a compute session (with user-provided optio
 This means that a single compute session may have multiple kernels across different agent servers for parallel and distribute processing.
 
 Note that all kernel images must be downloaded during Backend.AI installation.
-Each agent may have different sets of kernel images: for instance, you could set up a cluster where GPU servers have GPU-enabled kernels only while CPU-only server have other generic programming language kernels.
+Each agent may have different sets of kernel images: for instance, you could set up a cluster where GPU servers have GPU-enabled kernels only while CPU-only servers have other generic programming language kernels.
 
 ### Manager and Agents ![#fafafa](https://placehold.it/15/fafafa/000000?text=+)
 
