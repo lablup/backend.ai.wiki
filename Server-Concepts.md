@@ -21,7 +21,7 @@ Each agent may have different sets of kernel images: for instance, you could set
 
 Backend.AI manager is the central governor of the cluster.
 It accepts user requests, creates/destroys the kernels, and routes code execution requests to appropriate agents and kernels.
-It also collects the output of kernels and respond the users with them.
+It also collects the output of kernels and responds the users with them.
 
 Backend.AI agent is a small daemon installed onto individual worker servers to control them.
 It manages and monitors the lifecycle of kernel containers, and also mediates the input/output of kernels.
