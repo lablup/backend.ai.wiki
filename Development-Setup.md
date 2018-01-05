@@ -57,7 +57,7 @@ $ pip install -U -r requirements-dev.txt
 
 ### (Optional) Symlink backend.ai-common in the manager and agent directories to the cloned source 
 
-If you do this, your changes the source code of the backend.ai-common directory will be reflected immediately to the manager and agent.
+If you do this, your changes in the source code of the backend.ai-common directory will be reflected immediately to the manager and agent.
 You should install backend.ai-common dependencies into `venv-manager` and `venv-agent` as well, but this is already done in the previous step.
 
 ```console
@@ -80,7 +80,7 @@ $ git clone https://github.com/lablup/backend.ai-client-py
 ```
 
 ```console
-$ cd backend.ai-client
+$ cd backend.ai-client-py
 $ pyenv local venv-client
 $ pip install -U -r requirements-dev.txt
 ```
