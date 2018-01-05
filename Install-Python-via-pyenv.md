@@ -58,7 +58,7 @@ $ pyenv install 3.6.4
 
 ## Create a virtualenv using a specific Python version
 
-Change "myvenv" to specific names required in other guide pages.
+Change `myvenv` to specific names required in other guide pages.
 
 ```console
 $ pyenv virtualenv 3.6.4 myvenv
