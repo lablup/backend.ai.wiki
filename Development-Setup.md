@@ -104,3 +104,28 @@ export BACKEND_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 ## Initialize databases and load fixtures
 
 Check out the [[Prepare Databases for Manager]] guide.
+
+## Prepare Kernel Images
+
+You need to pull the kernel container images first to actually spawn compute sessions.
+
+```console
+$ docker pull lablup/kernel-python:latest
+$ docker pull lablup/kernel-python:3.6
+```
+
+For the full list of publicly available kernels, [check out the kernels repository.](https://github.com/lablup/backend.ai-kernels)
+
+## Running daemons from cloned sources
+
+```console
+$ cd backend.ai-manager
+$ python -m ai.backend.gateway.server --service-ip 127.0.0.1 --service-port 8081 --debug
+```
+
+```console
+$ cd backend.ai-agent
+$ python -m ai.backend.agent.server --scratch-root=`pwd`/scratches --debug --idle-timeout 30
+```
+
+You may change the options to match your environment and personal configurations. (Check out `-h`/`--help`)
