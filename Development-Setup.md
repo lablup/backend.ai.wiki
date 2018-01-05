@@ -33,7 +33,7 @@ $ git clone https://github.com/lablup/backend.ai-common
 
 Inside each directory, install the sources as editable packages.
 
-<table><tr><td>💡</td><td>
+<table><tr><td>:bulb:</td><td>
 Editable packages makes Python to apply any changes of the source code in git clones immediately when importing the installed packages.
 </td></tr></table>
 
@@ -87,7 +87,7 @@ $ pip install -U -r requirements-dev.txt
 
 Inside `venv-client`, now you can use the `backend.ai` command for testing and debugging.
 
-<table><tr><td>💡</td><td>
+<table><tr><td>:bulb:</td><td>
 
 Write a shell script like below to easily switch the API endpoint and credentials for testing:
 
