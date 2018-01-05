@@ -19,7 +19,7 @@ to prevent conflicts with other application development environments.
 ## Prepare Python 3.6+
 
 Check out [[Install Python via pyenv]] for instructions.  
-Create three virtualenvs named `venv-manager`, `venv-agent`, `venv-common`, and `venv-client`.
+Create the following virtualenvs: `venv-manager`, `venv-agent`, `venv-common`, and `venv-client`.
 
 ## Prepare server-side source clones
 
