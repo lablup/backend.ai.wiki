@@ -7,8 +7,8 @@ which does not interfere with system-default Pythons.
 ### Ubuntu
 
 ```console
-$ sudo apt-get update
-$ sudo apt-get upgrade
+$ sudo apt-get update -y
+$ sudo apt-get dist-upgrade -y
 $ sudo apt-get install -y \
 > build-essential git-core \                                     # for generic C/C++ builds
 > libreadline-dev libsqlite3-dev libssl-dev libbz2-dev tk-dev \  # for Python builds
