@@ -18,14 +18,20 @@ $ cd backend.ai-manager
 ```
 
 Copy and edit `sample-configs/image-metadata.sample.yml` and `sample-configs/image-aliases.sample.yml` according to your setup.
+
+```console
+$ cp sample-configs/image-metadata.yml sample-configs/image-metadata.sample.yml
+$ cp sample-configs/image-aliases.yml sample-configs/image-aliases.sample.yml
+```
+
 By default you can pull the images listed in the sample via `docker pull lablup/kernel-xxxx:tag` as they are hosted on the public Docker registry.
 
 ### Load image registry metadata
 
 ```console
-$ python -m ai.backend.manager.cli etcd update-kernels \
+$ python -m ai.backend.manager.cli etcd update-images \
 >        --namespace={NS} --etcd-addr={ETCDADDR} \
->        -f image-metadata.sample.yml
+>        -f sample-configs/image-metadata.sample.yml
 ```
 
 #### Load image aliases
@@ -33,7 +39,7 @@ $ python -m ai.backend.manager.cli etcd update-kernels \
 ```console
 $ python -m ai.backend.manager.cli etcd update-aliases \
 >        --namespace={NS} --etcd-addr={ETCDADDR} \
->        -f image-aliases.sample.yml
+>        -f sample-configs/image-aliases.sample.yml
 ```
 
 #### Set the default storage mount for virtual folders
