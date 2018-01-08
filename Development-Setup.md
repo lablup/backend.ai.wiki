@@ -92,7 +92,7 @@ Inside `venv-client`, now you can use the `backend.ai` command for testing and d
 Write a shell script like below to easily switch the API endpoint and credentials for testing:
 
 ```sh
-!# /bin/sh
+#! /bin/sh
 export BACKEND_ENDPOINT=http://127.0.0.1:8081/
 export BACKEND_ACCESS_KEY=AKIAIOSFODNN7EXAMPLE
 export BACKEND_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
