@@ -24,7 +24,7 @@ $ cp sample-configs/image-metadata.yml image-metadata.yml
 $ cp sample-configs/image-aliases.yml image-aliases.yml
 ```
 
-By default you can pull the images listed in the sample via `docker pull lablup/kernel-xxxx:tag` as they are hosted on the public Docker registry.
+By default you can pull the images listed in the sample via `docker pull lablup/kernel-xxxx:tag`(e.g. `docker pull lablup/kernel-python-tensorflow:latest` for the latest tensorflow) as they are hosted on the public Docker registry.
 
 ### Load image registry metadata
 
@@ -51,6 +51,7 @@ You need to install a local etcdctl client.
 $ ETCDCTL_API=3 etcdctl --endpoints http://{ETCDADDR} \
 >                       put /sorna/{NS}/volumes/_vfroot {STRGMOUNT}
 ```
+(If you don't add `etcdctl-v3.x` to `$PATH`, replace `etcdctl` with `(path)/etcdctl`.)
 
 ## Database Setup
 
