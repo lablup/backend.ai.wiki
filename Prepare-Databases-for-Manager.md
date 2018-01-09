@@ -58,7 +58,7 @@ $ ETCDCTL_API=3 etcdctl --endpoints http://{ETCDADDR} \
 ### Create a new database
 
 ```console
-$ psql -h {DBHOST} -p 5442 -U {DBUSER}
+$ psql -h {DBHOST} -p {DBPORT} -U {DBUSER}
 ```
 
 ```
