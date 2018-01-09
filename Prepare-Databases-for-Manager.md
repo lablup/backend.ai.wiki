@@ -80,7 +80,7 @@ You may use the following shell command:
 (ensure that special characters in your password are properly escaped)
 
 ```console
-$ sed -i'' -e 's!^sqlalchemy.url = .*$!sqlalchemy.url = postgresql://{DBUSER}:{DBPASS}@{DBHOST}/backend!' alembic.ini
+$ sed -i'' -e 's!^sqlalchemy.url = .*$!sqlalchemy.url = postgresql://{DBUSER}:{DBPASS}@{DBHOST}:{DBPORT}/backend!' alembic.ini
 ```
 
 ```console
