@@ -120,7 +120,7 @@ For the full list of publicly available kernels, [check out the kernels reposito
 
 ```console
 $ cd backend.ai-manager
-$ python -m ai.backend.gateway.server --service-ip 127.0.0.1 --service-port 8081 --debug
+$ python -m ai.backend.gateway.server --service-ip 127.0.0.1 --service-port 8081 --db-addr localhost:5442 --db-name backend --redis-addr localhost:6389 --debug
 ```
 
 ```console
