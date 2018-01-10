@@ -123,9 +123,10 @@ $ cd backend.ai-manager
 $ python -m ai.backend.gateway.server --service-ip 127.0.0.1 --service-port 8081 --db-addr localhost:5442 --db-name backend --redis-addr localhost:6389 --debug
 ```
 
+Note that by adding options, PostgreSQL and Redis are set ports and name for development environment. You may change other options to match your environment and personal configurations. (Check out `-h`/`--help`)
+
 ```console
 $ cd backend.ai-agent
 $ python -m ai.backend.agent.server --scratch-root=`pwd`/scratches --debug --idle-timeout 30
 ```
 
-You may change the options to match your environment and personal configurations. (Check out `-h`/`--help`)
