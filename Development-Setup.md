@@ -11,6 +11,7 @@ $ cd backend.ai
 $ docker-compose up -d
 $ docker ps  # you should see 3 containers running
 ```
+[![asciicast](https://asciinema.org/a/NVLrARA5VSOALUqd6ABPkcw8w.png)](https://asciinema.org/a/NVLrARA5VSOALUqd6ABPkcw8w)
 
 This will create and start PostgreSQL, Redis, and a single-instance etcd containers.
 Note that PostgreSQL and Redis uses non-default ports by default (5442 and 6389 instead of 5432 and 6379)
