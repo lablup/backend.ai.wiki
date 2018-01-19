@@ -2,7 +2,8 @@ For platform-specific instructions, please consult [the official documentation](
 
 ## Install docker-compose (only for development/single-server setup)
 
-[![asciicast](https://asciinema.org/a/rLQ0pJhTwaXEJdybm3nyiHw0T.png)](https://asciinema.org/a/rLQ0pJhTwaXEJdybm3nyiHw0T)
+<script src="https://asciinema.org/a/rLQ0pJhTwaXEJdybm3nyiHw0T.js" id="asciicast-rLQ0pJhTwaXEJdybm3nyiHw0T" async></script>
+
 
 You need to install docker-compose separately.  
 Check out [the official documentation](https://docs.docker.com/compose/install/).
