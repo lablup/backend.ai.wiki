@@ -22,6 +22,8 @@ to prevent conflicts with other application development environments.
 Check out [[Install Python via pyenv]] for instructions.  
 Create the following virtualenvs: `venv-manager`, `venv-agent`, `venv-common`, and `venv-client`.
 
+[![asciicast](https://asciinema.org/a/xcMY9g5iATrCchoziCbErwgbG.png)](https://asciinema.org/a/xcMY9g5iATrCchoziCbErwgbG)
+
 ## Prepare server-side source clones
 
 Clone the Backend.AI source codes.
