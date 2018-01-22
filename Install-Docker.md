@@ -1,4 +1,4 @@
-[![asciicast](https://asciinema.org/a/Gn6QdXwfM71k976mMEgtm1He0.png)](https://asciinema.org/a/Gn6QdXwfM71k976mMEgtm1He0)
+[![asciicast](https://asciinema.org/a/dCkoIy27EwVvO6sVVXNaAWcCp.png)](https://asciinema.org/a/dCkoIy27EwVvO6sVVXNaAWcCp)
 
 For platform-specific instructions, please consult [the official documentation](https://docs.docker.com/engine/installation/).
 
