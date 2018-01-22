@@ -1,6 +1,7 @@
 We highly recommend [pyenv](https://github.com/pyenv/pyenv) to install multiple Python versions side-by-side,
 which does not interfere with system-default Pythons.
 
+[![asciicast](https://asciinema.org/a/ow9AdNDqjGnkN5ky2dyxMaQmQ.png)](https://asciinema.org/a/ow9AdNDqjGnkN5ky2dyxMaQmQ)
 
 ## Install dependencies for building Python
 
