@@ -26,6 +26,8 @@ Create the following virtualenvs: `venv-manager`, `venv-agent`, `venv-common`, a
 
 ## Prepare server-side source clones
 
+[![asciicast](https://asciinema.org/a/SKJv19aNu9XKiCTOF0ASXibDq.png)](https://asciinema.org/a/SKJv19aNu9XKiCTOF0ASXibDq)
+
 Clone the Backend.AI source codes.
 
 ```console
