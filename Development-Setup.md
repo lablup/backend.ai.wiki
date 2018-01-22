@@ -80,6 +80,8 @@ $ ln -s "~/backend.ai-common" backend.ai-common
 
 ## Prepare client-side source clones
 
+[![asciicast](https://asciinema.org/a/dJQKPrcmIliVkCX4ldSg3rPki.png)](https://asciinema.org/a/dJQKPrcmIliVkCX4ldSg3rPki)
+
 ```console
 $ git clone https://github.com/lablup/backend.ai-client-py
 ```
