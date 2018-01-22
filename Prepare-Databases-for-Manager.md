@@ -13,6 +13,8 @@
 
 ## Load initial etcd data
 
+[![asciicast](https://asciinema.org/a/8vM2cEHEHQzCMaOummV4ruDAm.png)](https://asciinema.org/a/8vM2cEHEHQzCMaOummV4ruDAm)
+
 ```console
 $ cd backend.ai-manager
 ```
