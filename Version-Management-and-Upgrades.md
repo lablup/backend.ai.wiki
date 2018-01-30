@@ -14,6 +14,9 @@
   - `master`: commit here directly if your changes are a self-complete one as a single commit.
   - `develop`: for long-running incomplete development.
   - Use both short-lived and long-running feature branches freely, but ensure there names differ from release branches and tags.
+* The major/minor (`x.y`) version of Backend.AI subprojects will go together to indicate compatibility.  Currently manager/agent/common versions progress this way, while client SDKs have their own version numbers and the API specification has a different `vN.yyyymmdd` version format.
+  - `backend.ai-manager 1.2.p` is gauranteed to be compatible with `backend.ai-agent 1.2.q` (where `p` and `q` are same or different integers)
+  - The client is guaranteed to be backward-compatible with the server they share the same API specification version.
 
 ## Upgrading
 
