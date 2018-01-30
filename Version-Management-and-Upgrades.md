@@ -9,6 +9,7 @@
   - All fixes in the `x.y` branch must be merged back to `master` and `develop`.
     - Use `git merge --no-ff --no-commit master` to inspect the changes before commits.
     - When merging back, you would encounter merge conflicts on the version number (e.g., `ai/backend/manager/__init__.py`) if you are doing it after releasing `x.y.z` patch builds: then resolve it by *preserving the version number of the `master` branch.* ([example here](https://github.com/lablup/backend.ai-manager/commit/8a498ad4a24e4e074d683a3e2fc177647eb17a9a))
+    - It is recommeded to use "merge" but you may use "cherry-pick" as well, to keep the history clean if `master` has deviated too much.
   - Change the version number of `master` to `x.(y+1).0a1`
   - There is no strict rules about alpha/beta/rc builds yet. We will elaborate as we scale up.  
     Once used, alpha versions will have `aN` suffixes, beta versions `bN` suffixes, and RC versions `rcN` suffixes where `N` is an integer.
