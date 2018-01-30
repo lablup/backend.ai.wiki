@@ -16,3 +16,11 @@
   - Use both short-lived and long-running feature branches freely, but ensure there names differ from release branches and tags.
 
 ## Upgrading
+
+You can upgrade the installed Python packages using `pip install -U ...` command along with dependencies.
+
+If you have cloned the stable version of source code from git, then pull and check out the next `x.y` release branch.
+It is recommended to re-run `pip install -U -r requirements.txt` as dependencies might be updated.
+
+For the manager, ensure that your database schema is up-to-date by running `alembic upgrade head`.
+Also check if any manual etcd configuration scheme change is required, though we will try to keep it compatible and automatically upgrade when first executed.
