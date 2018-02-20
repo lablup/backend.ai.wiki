@@ -1,4 +1,4 @@
-[This meta-repository](https://github.com/lablup/backend.ai) provides a docker-compose configuration to fire up a single-node Backend.AI clustering running on your PC.
+[This meta-repository](https://github.com/lablup/backend.ai) provides a docker-compose configuration to fire up a single-node Backend.AI cluster running on your PC (http://localhost:8081).
 
 All you have to do is:
 
@@ -32,3 +32,5 @@ $ backend.ai run python -c "print('hello world')"
 hello world
 ✔ Finished. (exit code = 0)
 ```
+
+WARNING: This demo configuration is highly insecure. DO NOT USE in production!
