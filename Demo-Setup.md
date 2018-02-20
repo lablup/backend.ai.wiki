@@ -14,7 +14,7 @@ $ docker pull lablup/kernel-python-tensorflow:latest
 $ docker pull lablup/kernel-c:latest
 ```
 
-By default the cluster already has metadata/alias information for [all publicly available Backend.AI kernels](https://github.com/lablup/backend.ai-kernels), so you don't have to manually register the pulled kernel information to the cluster unless you are going to try a custom-built kernel.
+By default this demo cluster already has metadata/alias information for [all publicly available Backend.AI kernels](https://github.com/lablup/backend.ai-kernels), so you don't have to manually register the pulled kernel information to the cluster but only have to *pull* those you want to try out.
 
 To access this local cluster, set the following configurations to your favoriate Backend.AI client:
 
