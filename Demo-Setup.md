@@ -4,6 +4,17 @@ All you have to do is:
 
 * Clone the repository
 * `docker-compose up -d`
+* Pull some kernel images to try out
+
+To pull kernel images, just do it on your host Docker daemon like:
+
+```
+$ docker pull lablup/kernel-python:latest
+$ docker pull lablup/kernel-python-tensorflow:latest
+$ docker pull lablup/kernel-c:latest
+```
+
+By default the cluster already has metadata/alias information for [all publicly available Backend.AI kernels](https://github.com/lablup/backend.ai-kernels), so you don't have to manually register the pulled kernel information to the cluster unless you are going to try a custom-built kernel.
 
 To access this local cluster, set the following configurations to your favoriate Backend.AI client:
 
@@ -11,4 +22,13 @@ To access this local cluster, set the following configurations to your favoriate
 $ export BACKEND_ENDPOINT="http://localhost:8081"
 $ export BACKEND_ACCESS_KEY="AKIAIOSFODNN7EXAMPLE"
 $ export BACKEND_SECRET_KEY="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+```
+
+With [our official Python client](http://pypi.python.org/pypi/backend.ai-client), you can do:
+
+```console
+$ backend.ai run python -c "print('hello world')"
+✔ Session 9c737d84724173354fa10445d0b35fe0 is ready.
+hello world
+✔ Finished. (exit code = 0)
 ```
