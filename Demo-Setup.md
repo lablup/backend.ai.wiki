@@ -44,6 +44,6 @@ WARNING: This demo configuration is highly insecure. DO NOT USE in production!
 ## FAQ
 
 * When launching a kernel, it says "Service Unavailable"!
-  - Each image has different default resource requirements. For example, TensorFlow images require 8 GiB or more RAM for your Docker daemon.
+  - Each image has different default resource requirements and your Docker daemon may have a too small amount of resources. For example, TensorFlow images require 8 GiB or more RAM for your Docker daemon.
 * What does the "dense" tag mean in the TensorFlow kernel images?
   - Images with "dense" tags are optimized for shared multi-tenancy environments. There is no difference in functionalities.
