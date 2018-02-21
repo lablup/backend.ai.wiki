@@ -8,6 +8,7 @@
   - [[Install Manager]]
   - [[Install Agent]]
 * [[Development Setup]]
+* [[Demo Setup]]
 * Shared Guides
   - [[Install Docker]]
   - [[Install Python via pyenv]]
