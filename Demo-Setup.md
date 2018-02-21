@@ -32,7 +32,8 @@ $ backend.ai run python -c "print('hello world')"
 ✔ Session 9c737d84724173354fa10445d0b35fe0 is ready.
 hello world
 ✔ Finished. (exit code = 0)
-> backend.ai run python-tensorflow:latest-dense -c "import tensorflow as tf; print(tf.__version__)"
+
+$ backend.ai run python-tensorflow:latest-dense -c "import tensorflow as tf; print(tf.__version__)"
 ✔ Session 950713741d5ed43a191704f2cd375ff0 is ready.
 1.5.0
 ✔ Finished. (exit code = 0)
