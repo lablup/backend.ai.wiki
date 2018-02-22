@@ -1,13 +1,19 @@
 [This meta-repository](https://github.com/lablup/backend.ai) provides a docker-compose configuration to fire up a single-node Backend.AI cluster running on your PC (http://localhost:8081).  
-Note: This demo setup does not support GPUs.
 
-All you have to do is:
+## Notes
+* This demo setup does *not* support GPUs.
+* Windows users: change "docker.for.mac.localhost" in docker-compose.yml to "docker.for.win.localhost"
+* Linux users: change "docker.for.mac.localhost" in docker-compose.yml to "172.17.0.1"
+
+## All you have to do
 
 * Clone the repository
 * `docker-compose up -d`
 * Pull some kernel images to try out
 
-To pull kernel images, just do it on your host Docker daemon like:
+### Pulling kernel images
+
+Pull the images on your host Docker daemon like:
 
 ```
 $ docker pull lablup/kernel-python:latest
@@ -16,6 +22,8 @@ $ docker pull lablup/kernel-c:latest
 ```
 
 By default this demo cluster already has metadata/alias information for [all publicly available Backend.AI kernels](https://github.com/lablup/backend.ai-kernels), so you don't have to manually register the pulled kernel information to the cluster but only have to *pull* those you want to try out.
+
+### Using Clients
 
 To access this local cluster, set the following configurations to your favoriate Backend.AI client:
 
