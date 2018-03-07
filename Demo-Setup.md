@@ -2,7 +2,6 @@
 
 ## Prerequisites
 * All: [install Docker 17.06 or later](https://docs.docker.com/install/) with [docker-compose](https://docs.docker.com/compose/install/)
-* Windows users: change "docker.for.mac.localhost" in docker-compose.yml to "docker.for.win.localhost"
 * Linux users: change "docker.for.mac.localhost" in docker-compose.yml to "172.17.0.1"
 
 ### Notes
@@ -13,6 +12,7 @@
 * Clone the repository
 * Check out the prerequisites above
 * `docker-compose up -d`
+  - For Windows, `docker-compose -f docker-compose.win-demo.yml up -d`
 * Pull some kernel images to try out
 
 ### Pulling kernel images
