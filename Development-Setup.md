@@ -8,7 +8,7 @@ Check out the [[Install Docker]] guide.
 ```console
 $ git clone https://github.com/lablup/backend.ai
 $ cd backend.ai
-$ docker-compose up -d
+$ docker-compose -f docker-compose.halfstack.yml up -d
 $ docker ps  # you should see 3 containers running
 ```
 [![asciicast](https://asciinema.org/a/Q2Y3JuwqYoJjG9RB64Ovcpal2.png)](https://asciinema.org/a/Q2Y3JuwqYoJjG9RB64Ovcpal2)
