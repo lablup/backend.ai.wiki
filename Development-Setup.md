@@ -127,13 +127,14 @@ For the full list of publicly available kernels, [check out the kernels reposito
 
 ```console
 $ cd backend.ai-manager
-$ python -m ai.backend.gateway.server --service-ip 127.0.0.1 --service-port 8081 --db-addr localhost:5442 --db-name backend --redis-addr localhost:6389 --debug
+$ ./scripts/run-with-halfstack.sh python -m ai.backend.gateway.server --debug
 ```
 
 Note that through options, PostgreSQL and Redis ports set above for development environment are used. You may change other options to match your environment and personal configurations. (Check out `-h`/`--help`)
 
 ```console
 $ cd backend.ai-agent
-$ python -m ai.backend.agent.server --scratch-root=`pwd`/scratches --debug --idle-timeout 30
+$ ./scripts/run-with-halfstack.sh python -m ai.backend.agent.server --scratch-root=`pwd`/scratches --debug --idle-timeout 30
 ```
 
+※ The role of `run-with-halfstack.sh` script is to set appropriate environment variables so that the manager/agent daemons use the halfstack docker containers.
