@@ -30,34 +30,35 @@ By default you can pull the images listed in the sample via `docker pull lablup/
 
 ### Load image registry metadata
 
+(Instead of manually specifying environment variables, you may use `scripts/run-with-halfstack.sh` script in a development setup.)
+
 ```console
-$ python -m ai.backend.manager.cli etcd update-images \
->        --namespace={NS} --etcd-addr={ETCDADDR} \
+$ BACKEND_NAMESPACE={NS} BACKEND_ETCD_ADDR={ETCDADDR} \
+> python -m ai.backend.manager.cli etcd update-images \
 >        -f image-metadata.yml
 ```
 
 ### Load image aliases
 
 ```console
-$ python -m ai.backend.manager.cli etcd update-aliases \
->        --namespace={NS} --etcd-addr={ETCDADDR} \
+$ BACKEND_NAMESPACE={NS} BACKEND_ETCD_ADDR={ETCDADDR} \
+> python -m ai.backend.manager.cli etcd update-aliases \
 >        -f image-aliases.yml
 ```
 
 ### Set the default storage mount for virtual folders
 
-You need to install a local etcdctl client.  
-[Unfortunately,](https://github.com/coreos/etcd/issues/7487) the client is always distributed with the server (which we don't need because we already installed our etcd cluster separately).  To get the client executable only, grab it from a decompressed release binary tar [downloaded from here](https://github.com/coreos/etcd/releases).  Ensure that the binary version matches with your cluster version.  Since the client executable is self-contained, you don't need to install or configure anything else.
-
 ```console
-$ ETCDCTL_API=3 etcdctl --endpoints http://{ETCDADDR} \
->                       put /sorna/{NS}/volumes/_vfroot {STRGMOUNT}
+$ BACKEND_NAMESPACE={NS} BACKEND_ETCD_ADDR={ETCDADDR} \
+> python -m ai.backend.manager.cli etcd put \
+>        volumes/_vfroot {STRGMOUNT}
 ```
-(If you don't add `etcdctl-v3.x` to `$PATH`, replace `etcdctl` with `(path)/etcdctl`.)
 
 ## Database Setup
 
 ### Create a new database
+
+In docker-compose based configurations, you may skip this step.
 
 ```console
 $ psql -h {DBHOST} -p {DBPORT} -U {DBUSER}
