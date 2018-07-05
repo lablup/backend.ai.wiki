@@ -123,6 +123,15 @@ $ docker pull lablup/kernel-python:3.6
 
 For the full list of publicly available kernels, [check out the kernels repository.](https://github.com/lablup/backend.ai-kernels)
 
+## Setting Linux capabilities to Python
+
+To allow Backend.AI to collect sysfs/cgroup resource usage statistics, the Python executable must have the following Linux capabilities (to run without "root"): `CAP_SYS_ADMIN`, `CAP_SYS_PTRACE`, and `CAP_DAC_OVERRIDES`.
+You may use the following command to set them to the current virtualenv's Python executable.
+
+```console
+$ sudo setcap cap_sys_ptrace,cap_sys_admin,cap_dac_override+eip $(readlink -f $(pyenv which python))
+```
+
 ## Running daemons from cloned sources
 
 ```console
