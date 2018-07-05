@@ -125,7 +125,7 @@ For the full list of publicly available kernels, [check out the kernels reposito
 
 ## Setting Linux capabilities to Python
 
-To allow Backend.AI to collect sysfs/cgroup resource usage statistics, the Python executable must have the following Linux capabilities (to run without "root"): `CAP_SYS_ADMIN`, `CAP_SYS_PTRACE`, and `CAP_DAC_OVERRIDES`.
+To allow Backend.AI to collect sysfs/cgroup resource usage statistics, the Python executable must have the following Linux capabilities (to run without "root"): `CAP_SYS_ADMIN`, `CAP_SYS_PTRACE`, and `CAP_DAC_OVERRIDE`.
 You may use the following command to set them to the current virtualenv's Python executable.
 
 ```console
