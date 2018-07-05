@@ -50,6 +50,12 @@ Check out the [[Install CUDA]] guide.
 Check out [[Install Python via pyenv]] for instructions.
 Create a virtualenv named `venv-agent`.
 
+To enable detailed resource statistics, give the Python executable to have `CAP_SYS_ADMIN`, `CAP_SYS_PTRACE`, and `CAP_DAC_OVERRIDE` capabilities.
+
+```console
+$ sudo setcap cap_sys_ptrace,cap_sys_admin,cap_dac_override+eip "$(readlink -f $(pyenv which python))"
+```
+
 ## Install Backend.AI Agent as Package
 
 ```console
