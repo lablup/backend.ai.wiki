@@ -1,7 +1,7 @@
 [This meta-repository](https://github.com/lablup/backend.ai) provides a docker-compose configuration to fire up a single-node Backend.AI cluster running on your PC (http://localhost:8081).  
 
 ## Prerequisites
-* All: [install Docker 17.06 or later](https://docs.docker.com/install/) with [docker-compose](https://docs.docker.com/compose/install/)
+* All: [install Docker 17.06 or later](https://docs.docker.com/install/) with [docker-compose v1.21 or later](https://docs.docker.com/compose/install/)
 * Linux users: change "docker.for.mac.localhost" in docker-compose.yml to "172.17.0.1"
 
 ### Notes
