@@ -103,6 +103,9 @@ Then pour it to the database:
 
 ```
 $ python -m ai.backend.manager.cli \
->        --db-addr={DBHOST}:{DBPORT} --db-user={DBUSER} --db-password={DBPASS} --db-name=backend \
->        fixture populate example_keypair
+>   --db-addr={DBHOST}:{DBPORT} \
+>   --db-user={DBUSER} \
+>   --db-password={DBPASS} 
+>   --db-name=backend \
+>   fixture populate example_keypair
 ```
