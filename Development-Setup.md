@@ -2,7 +2,7 @@ Currently we support only \*NIX-compatible platforms (Linux or macOS).
 
 ## Prepare containers for external daemons
 
-First install an appropriate version of Docker (later than 2017.03 version) and docker-compose.
+First install an appropriate version of Docker (later than 2017.03 version) and docker-compose (later than 1.21).
 Check out the [[Install Docker]] guide.
 
 ```console
