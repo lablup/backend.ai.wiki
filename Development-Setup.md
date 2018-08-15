@@ -89,13 +89,13 @@ You should install backend.ai-common dependencies into `venv-manager` and `venv-
 ```console
 $ cd "$(pyenv prefix venv-manager)/src"
 $ mv backend.ai-common backend.ai-common-backup
-$ ln -s "~/backend.ai-common" backend.ai-common
+$ ln -s "$WORKSPACE/backend.ai-common" backend.ai-common
 ```
 
 ```console
 $ cd "$(pyenv prefix venv-agent)/src"
 $ mv backend.ai-common backend.ai-common-backup
-$ ln -s "~/backend.ai-common" backend.ai-common
+$ ln -s "$WORKSPACE/backend.ai-common" backend.ai-common
 ```
 
 
