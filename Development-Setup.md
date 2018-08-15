@@ -6,7 +6,17 @@ First install an appropriate version of Docker (later than 2017.03 version) and 
 Check out the [[Install Docker]] guide.
 
 <table><tr><td>:bulb:</td><td>
-All shell command snippets in this guide assume that your are on a arbitrary workspace directory (e.g., <code>~/workspace</code>). Or, you may think <code>cd ..</code> is omitted at the ends of all command snippets.
+All shell command snippets in this guide assume that your begins with an arbitrary workspace directory (e.g., <code>~/workspace</code>). Or, you may think <code>cd ..</code> is omitted at the ends of all command snippets.
+
+The directory structure would look like after finishing this guide:
+<ul>
+<li>~/workspace
+  <ul><li>backend.ai
+      <li>backend.ai-manager
+      <li>backend.ai-agent
+      <li>backend.ai-common
+  </ul>
+</ul>
 </td></tr></table>
 
 ```console
