@@ -37,7 +37,7 @@ If not specified, Backend.AI will just skip uploading generated files.
 ```console
 $ sudo apt-get -y update
 $ sudo apt-get -y dist-upgrade
-$ sudo apt-get install -y ca-certificates git-core nginx supervisor
+$ sudo apt-get install -y ca-certificates git-core nginx supervisor libsnappy-dev
 ```
 
 Here are some optional but useful packages:
