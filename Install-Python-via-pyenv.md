@@ -51,7 +51,7 @@ pyenv-virtualenv: no virtualenv name given.
 ```
 
 ## Install Python via pyenv
-Install Python 3.6 latest version. 
+Install Python 3.6 latest version.  
 **NOTE:** Currently Python 3.7 is not supported yet.
 
 ```console
