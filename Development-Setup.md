@@ -6,20 +6,21 @@ First install an appropriate version of Docker (later than 2017.03 version) and 
 Check out the [[Install Docker]] guide.
 
 <table><tr><td>:bulb:</td><td>
-All shell command snippets in this guide assume that you begins with an arbitrary workspace directory (e.g., <code>~/workspace</code>). Or, you may think <code>cd ..</code> is omitted at the ends of all command snippets.
-
+In this guide, <code>$WORKSPACE</code> means an arbitrary working directory in your system.<br>
 The directory structure would look like after finishing this guide:
 <ul>
-<li>~/workspace
-  <ul><li>backend.ai
-      <li>backend.ai-manager
-      <li>backend.ai-agent
-      <li>backend.ai-common
+<li><code>$WORKSPACE</code>
+  <ul><li><code>backend.ai</code>
+      <li><code>backend.ai-manager</code>
+      <li><code>backend.ai-agent</code>
+      <li><code>backend.ai-common</code>
+      <li><code>backend.ai-client-py</code>
   </ul>
 </ul>
 </td></tr></table>
 
 ```console
+$ cd $WORKSPACE
 $ git clone https://github.com/lablup/backend.ai
 $ cd backend.ai
 $ docker-compose -f docker-compose.halfstack.yml up -d
@@ -49,6 +50,7 @@ Install `snappy` (brew on macOS), `libsnappy-dev` (Debian-likes), or `libsnappy-
 Clone the Backend.AI source codes.
 
 ```console
+$ cd $WORKSPACE
 $ git clone https://github.com/lablup/backend.ai-manager
 $ git clone https://github.com/lablup/backend.ai-agent
 $ git clone https://github.com/lablup/backend.ai-common
@@ -61,19 +63,19 @@ Editable packages makes Python to apply any changes of the source code in git cl
 </td></tr></table>
 
 ```console
-$ cd backend.ai-manager
+$ cd $WORKSPACE/backend.ai-manager
 $ pyenv local venv-manager
 $ pip install -U -r requirements-dev.txt
 ```
 
 ```console
-$ cd backend.ai-agent
+$ cd $WORKSPACE/backend.ai-agent
 $ pyenv local venv-agent
 $ pip install -U -r requirements-dev.txt
 ```
 
 ```console
-$ cd backend.ai-common
+$ cd $WORKSPACE/backend.ai-common
 $ pyenv local venv-common
 $ pip install -U -r requirements-dev.txt
 ```
@@ -101,11 +103,12 @@ $ ln -s "~/backend.ai-common" backend.ai-common
 [![asciicast](https://asciinema.org/a/dJQKPrcmIliVkCX4ldSg3rPki.png)](https://asciinema.org/a/dJQKPrcmIliVkCX4ldSg3rPki)
 
 ```console
+$ cd $WORKSPACE
 $ git clone https://github.com/lablup/backend.ai-client-py
 ```
 
 ```console
-$ cd backend.ai-client-py
+$ cd $WORKSPACE/backend.ai-client-py
 $ pyenv local venv-client
 $ pip install -U -r requirements-dev.txt
 ```
@@ -153,14 +156,14 @@ $ sudo setcap cap_sys_ptrace,cap_sys_admin,cap_dac_override+eip $(readlink -f $(
 ## Running daemons from cloned sources
 
 ```console
-$ cd backend.ai-manager
+$ cd $WORKSPACE/backend.ai-manager
 $ ./scripts/run-with-halfstack.sh python -m ai.backend.gateway.server --debug
 ```
 
 Note that through options, PostgreSQL and Redis ports set above for development environment are used. You may change other options to match your environment and personal configurations. (Check out `-h`/`--help`)
 
 ```console
-$ cd backend.ai-agent
+$ cd $WORKSPACE/backend.ai-agent
 $ ./scripts/run-with-halfstack.sh python -m ai.backend.agent.server --scratch-root=`pwd`/scratches --debug --idle-timeout 30
 ```
 
