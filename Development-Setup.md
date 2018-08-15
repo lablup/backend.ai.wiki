@@ -178,4 +178,10 @@ export BACKEND_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 
 Load this script (e.g., `source env_local.sh`) before you run the client against your server-side installation.
 
-Now you can do `backend.ai ps` to confirm if there are no sessions running.
+Now you can do `backend.ai ps` to confirm if there are no sessions running and run the hello-world:
+
+```sh
+$ cd $WORKSPACE/backend.ai-client-py
+$ source env_local.sh  # check above
+$ backend.ai run python -c 'print("hello")'
+```
