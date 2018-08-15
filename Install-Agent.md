@@ -129,10 +129,13 @@ exec python -m ai.backend.agent.server \
 ## Prepare Kernel Images
 
 You need to pull the kernel container images first to actually spawn compute sessions.
+The name and tag pairs of images must be also specified in `backend.ai-manager/sample-configs/image-metadata.yml` file imported into etcd.
 
+Here are the pull commands for a few commonly used Python-based images:
 ```console
-$ docker pull lablup/kernel-python:latest
-$ docker pull lablup/kernel-python:3.6
+$ docker pull lablup/kernel-python:3.6-debian
+$ docker pull lablup/kernel-python-tensorflow:1.8-py36
+$ docker pull lablup/kernel-python-tensorflow:1.8-py36-gpu
 ```
 
 For the full list of publicly available kernels, [check out the kernels repository.](https://github.com/lablup/backend.ai-kernels)
