@@ -7,6 +7,7 @@ Check out the [[Install Docker]] guide.
 
 <table><tr><td>:bulb:</td><td>
 In this guide, <code>$WORKSPACE</code> means an arbitrary working directory in your system.<br>
+To copy-and-paste commands in this guide, set <code>WORKSPACE</code> environment variable.<br>
 The directory structure would look like after finishing this guide:
 <ul>
 <li><code>$WORKSPACE</code>
