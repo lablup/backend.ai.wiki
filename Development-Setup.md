@@ -103,38 +103,6 @@ $ mv backend.ai-common backend.ai-common-backup
 $ ln -s "$WORKSPACE/backend.ai-common" backend.ai-common
 ```
 
-
-## Prepare client-side source clones
-
-[![asciicast](https://asciinema.org/a/dJQKPrcmIliVkCX4ldSg3rPki.png)](https://asciinema.org/a/dJQKPrcmIliVkCX4ldSg3rPki)
-
-```console
-$ cd $WORKSPACE
-$ git clone https://github.com/lablup/backend.ai-client-py
-```
-
-```console
-$ cd $WORKSPACE/backend.ai-client-py
-$ pyenv local venv-client
-$ pip install -U -r requirements-dev.txt
-```
-
-Inside `venv-client`, now you can use the `backend.ai` command for testing and debugging.
-
-<table><tr><td>:bulb:</td><td>
-
-Write a shell script like below to easily switch the API endpoint and credentials for testing:
-
-```sh
-#! /bin/sh
-export BACKEND_ENDPOINT=http://127.0.0.1:8081/
-export BACKEND_ACCESS_KEY=AKIAIOSFODNN7EXAMPLE
-export BACKEND_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
-```
-
-`source` this script before you test and debug the client.
-</td></tr></table>
-
 ## Initialize databases and load fixtures
 
 Check out the [[Prepare Databases for Manager]] guide.
@@ -165,7 +133,7 @@ $ sudo setcap cap_sys_ptrace,cap_sys_admin,cap_dac_override+eip $(readlink -f $(
 
 ```console
 $ cd $WORKSPACE/backend.ai-manager
-$ ./scripts/run-with-halfstack.sh python -m ai.backend.gateway.server --debug
+$ ./scripts/run-with-halfstack.sh python -m ai.backend.gateway.server --service-port=8081 --debug
 ```
 
 Note that through options, PostgreSQL and Redis ports set above for development environment are used. You may change other options to match your environment and personal configurations. (Check out `-h`/`--help`)
@@ -177,3 +145,37 @@ $ ./scripts/run-with-halfstack.sh python -m ai.backend.agent.server --scratch-ro
 ```
 
 ※ The role of `run-with-halfstack.sh` script is to set appropriate environment variables so that the manager/agent daemons use the halfstack docker containers.
+
+
+## Prepare client-side source clones
+
+[![asciicast](https://asciinema.org/a/dJQKPrcmIliVkCX4ldSg3rPki.png)](https://asciinema.org/a/dJQKPrcmIliVkCX4ldSg3rPki)
+
+```console
+$ cd $WORKSPACE
+$ git clone https://github.com/lablup/backend.ai-client-py
+```
+
+```console
+$ cd $WORKSPACE/backend.ai-client-py
+$ pyenv local venv-client
+$ pip install -U -r requirements-dev.txt
+```
+
+Inside `venv-client`, now you can use the `backend.ai` command for testing and debugging.
+
+
+## Running the client for the first time!
+
+Write a shell script (e.g., `env_local.sh`) like below to easily switch the API endpoint and credentials for testing:
+
+```sh
+#! /bin/sh
+export BACKEND_ENDPOINT=http://127.0.0.1:8081/
+export BACKEND_ACCESS_KEY=AKIAIOSFODNN7EXAMPLE
+export BACKEND_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+```
+
+Load this script (e.g., `source env_local.sh`) before you run the client against your server-side installation.
+
+Now you can do `backend.ai ps` to confirm if there are no sessions running.
