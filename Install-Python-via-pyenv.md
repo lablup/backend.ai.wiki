@@ -22,7 +22,7 @@ $ sudo apt-get install -y \
 
 ## Install pyenv
 
-NOTE: Change `~/.profile` accroding to your shell and system configuration if needed.
+**NOTE:** Change `~/.profile` accroding to your shell/system (e.g., `~/.bashrc`, `~/.bash_profile`, `~/.zshrc`, ...) -- whichever loaded at startup of your shell! 
 
 ```console
 $ git clone https://github.com/pyenv/pyenv.git ~/.pyenv
