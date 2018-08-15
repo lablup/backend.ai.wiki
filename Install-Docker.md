@@ -2,7 +2,7 @@
 
 For platform-specific instructions, please consult [the official documentation](https://docs.docker.com/engine/installation/).
 
-Alternative way of docker installation based on Linux environment
+Alternative way of docker installation on Linux (Ubuntu, CentOS, ...)
 
 ```console
 $ curl -fsSL https://get.docker.io | sh
