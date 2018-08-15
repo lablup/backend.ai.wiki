@@ -24,6 +24,10 @@ Create the following virtualenvs: `venv-manager`, `venv-agent`, `venv-common`, a
 
 [![asciicast](https://asciinema.org/a/xcMY9g5iATrCchoziCbErwgbG.png)](https://asciinema.org/a/xcMY9g5iATrCchoziCbErwgbG)
 
+## Prepare dependent libraries
+
+Install `snappy` (brew on macOS), `libsnappy-dev` (Debian-likes), or `libsnappy-devel` (RHEL-likes) system package depending on your environment.
+
 ## Prepare server-side source clones
 
 [![asciicast](https://asciinema.org/a/SKJv19aNu9XKiCTOF0ASXibDq.png)](https://asciinema.org/a/SKJv19aNu9XKiCTOF0ASXibDq)
