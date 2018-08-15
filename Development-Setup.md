@@ -1,5 +1,10 @@
 Currently we support only \*NIX-compatible platforms (Linux or macOS).
 
+# Requirement packages
+* PostgreSQL: 9.6 
+* etcd: v3.2.15
+* redis: latest
+
 ## Prepare containers for external daemons
 
 First install an appropriate version of Docker (later than 2017.03 version) and docker-compose (later than 1.21).
