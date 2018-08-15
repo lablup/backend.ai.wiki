@@ -165,6 +165,7 @@ Note that through options, PostgreSQL and Redis ports set above for development 
 
 ```console
 $ cd $WORKSPACE/backend.ai-agent
+$ mkdir scratches # will be a scratch directory.
 $ ./scripts/run-with-halfstack.sh python -m ai.backend.agent.server --scratch-root=`pwd`/scratches --debug --idle-timeout 30
 ```
 
