@@ -6,7 +6,7 @@ First install an appropriate version of Docker (later than 2017.03 version) and 
 Check out the [[Install Docker]] guide.
 
 <table><tr><td>:bulb:</td><td>
-In this guide, <code>$WORKSPACE</code> means an arbitrary working directory in your system.<br>
+In this guide, <code>$WORKSPACE</code> means the absolute path to an arbitrary working directory in your system.<br>
 To copy-and-paste commands in this guide, set <code>WORKSPACE</code> environment variable.<br>
 The directory structure would look like after finishing this guide:
 <ul>
