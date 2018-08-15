@@ -91,6 +91,18 @@ $ sed -i'' -e 's!^sqlalchemy.url = .*$!sqlalchemy.url = postgresql://{DBUSER}:{D
 $ python -m ai.backend.manager.cli schema oneshot head
 ```
 
+example execution result
+```console
+201x-xx-xx xx:xx:xx INFO alembic.runtime.migration [MainProcess] Context impl PostgresqlImpl.
+201x-xx-xx xx:xx:xx INFO alembic.runtime.migration [MainProcess] Will assume transactional DDL.
+201x-xx-xx xx:xx:xx INFO ai.backend.manager.cli.dbschema [MainProcess] Detected a fresh new database.
+201x-xx-xx xx:xx:xx INFO ai.backend.manager.cli.dbschema [MainProcess] Creating tables...
+201x-xx-xx xx:xx:xx INFO ai.backend.manager.cli.dbschema [MainProcess] Stamping alembic version to head...
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running stamp_revision  -> f9971fbb34d9
+```
+
 NOTE: All sub-commands under "schema" uses alembic.ini to establish database connections.
 
 ### Load initial fixtures
@@ -101,11 +113,15 @@ Edit `ai/backend/manager/models/fixtures.py` so that you have a randomized admin
 
 Then pour it to the database:
 
-```
+```console
 $ python -m ai.backend.manager.cli \
 >   --db-addr={DBHOST}:{DBPORT} \
 >   --db-user={DBUSER} \
 >   --db-password={DBPASS} 
 >   --db-name=backend \
 >   fixture populate example_keypair
+```
+example execution result
+```console
+201x-xx-xx xx:xx:xx INFO ai.backend.manager.cli.fixture [MainProcess] populating fixture 'example_keypair'
 ```
