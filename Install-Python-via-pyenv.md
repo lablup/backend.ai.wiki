@@ -55,7 +55,7 @@ Install Python 3.6 latest version.
 **NOTE:** Currently Python 3.7 is not supported yet.
 
 ```console
-$ pyenv install 3.6.6
+$ pyenv install 3.6.8
 ```
 
 ## Create a virtualenv using a specific Python version
@@ -63,7 +63,7 @@ $ pyenv install 3.6.6
 Change `myvenv` to specific names required in other guide pages.
 
 ```console
-$ pyenv virtualenv 3.6.6 myvenv
+$ pyenv virtualenv 3.6.8 myvenv
 ```
 
 ## Activate the virtualenv for the current shell
