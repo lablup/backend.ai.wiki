@@ -113,7 +113,7 @@ You need to pull the kernel container images first to actually spawn compute ses
 The kernel images here must have the tags specified in image-metadata.yml file.
 
 ```console
-$ docker pull lablup/kernel-python:3.6-debian
+$ docker pull lablup/kernel-python:3.6-ubuntu
 ```
 
 For the full list of publicly available kernels, [check out the kernels repository.](https://github.com/lablup/backend.ai-kernels)
