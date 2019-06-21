@@ -11,22 +11,29 @@ which does not interfere with system-default Pythons.
 $ sudo apt-get update -y
 $ sudo apt-get dist-upgrade -y
 $ sudo apt-get install -y \
-> build-essential git-core \                                     # for generic C/C++ builds
-> libreadline-dev libsqlite3-dev libssl-dev libbz2-dev tk-dev \  # for Python builds
-> libzmq3-dev libsnappy-dev                                      # for Backend.AI dependency builds
+> gcc g++ git make \                                      # for generic C/C++ builds
+> libreadline-dev libsqlite3-dev libssl-dev libbz2-dev \  # for Python builds
+> libzmq3-dev libsnappy-dev                               # for Backend.AI dependency builds
 ```
 
 ### CentOS / RHEL
 
-(TODO)
+```console
+$ sudo yum update
+$ yum install -y \
+> gcc g++ git make \                                      # for generic C/C++ builds
+> libreadline-dev libsqlite3-dev libssl-dev libbz2-dev \  # for Python builds
+> libzmq3-dev libsnappy-dev                               # for Backend.AI dependency builds
+```
 
 ## Install pyenv
+```concole
+$ curl https:\\pyenv.run | bash
+```
 
 **NOTE:** Change `~/.profile` accroding to your shell/system (e.g., `~/.bashrc`, `~/.bash_profile`, `~/.zshrc`, ...) -- whichever loaded at startup of your shell! 
 
 ```console
-$ git clone https://github.com/pyenv/pyenv.git ~/.pyenv
-...
 $ echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.profile
 $ echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.profile
 $ echo 'eval "$(pyenv init -)"' >> ~/.profile
